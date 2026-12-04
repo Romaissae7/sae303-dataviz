@@ -35,16 +35,38 @@ async function dessinerHistogramme() {
       .attr('transform', `translate(${marge.gauche},0)`)
       .call(d3.axisLeft(y).ticks(5));
 
-    // Barres, avec animation de montée
-    svg.selectAll('rect').data(donnees).join('rect')
+    // Barres (sans animation pour l'instant)
+    const barres = svg.selectAll('rect').data(donnees).join('rect')
       .attr('x', d => x(d[0]))
       .attr('width', x.bandwidth())
       .attr('y', hauteur - marge.bas)
       .attr('height', 0)
       .attr('fill', d => d[0] === 1970 ? '#950E0E' : '#7BBDE8')
-      .transition().duration(800)
-      .attr('y', d => y(d[1]))
-      .attr('height', d => hauteur - marge.bas - y(d[1]));
+      .attr('tabindex', 0)
+      .attr('role', 'button')
+      .attr('aria-label', d => `${d[0]}s : ${d[1]} films`)
+      .style('cursor', 'pointer');
+
+    // Affiche la liste des films d'une décennie sous le graphique
+    function afficherFilms(decennie) {
+    const liste = films.filter(f => f.decennie === decennie)
+      .sort((a, b) => a.annee - b.annee);
+    d3.select('#titre-liste').text(`Films des années ${decennie}`);
+    d3.select('#liste-films').html('')
+      .selectAll('li').data(liste).join('li')
+      .text(f => `${f.titre} (${f.annee})`);
+}
+
+    // Clic souris, ou touche Entrée au clavier
+    barres
+      .on('click', (event, d) => afficherFilms(d[0]))
+      .on('keydown', (event, d) => { if (event.key === 'Enter') afficherFilms(d[0]); });
+
+    // Animation de montée
+    barres.transition().duration(800)
+     .attr('y', d => y(d[1]))
+     .attr('height', d => hauteur - marge.bas - y(d[1]));
+
 }
 
 dessinerHistogramme();
