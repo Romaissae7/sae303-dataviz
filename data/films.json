@@ -1,0 +1,28 @@
+[
+  { "titre": "Les Dents de la mer", "annee": 1975, "decennie": 1970, "pays":  ["États-Unis"], "source": "IMDb" },
+  { "titre": "Le Monde de Nemo", "annee": 2003, "decennie": 2000, "pays": ["États-Unis"], "source": "IMDb"},
+  { "titre": "Peur bleue", "annee": 1999, "decennie": 1990, "pays": ["États-Unis"], "source": "IMDb" },
+  { "titre": "Gang de requins", "annee": 2004, "decennie": 2000, "pays": ["États-Unis"], "source": "IMDb" },
+  { "titre": "En eaux troubles", "annee": 2018, "decennie": 2010, "pays": ["États-Unis", "Chine"], "source": "IMDb" },
+  { "titre": "Instinct de survie", "annee": 2016, "decennie": 2010, "pays": ["États-Unis"], "source": "IMDb" },
+  { "titre": "Les Dents de la mer 2", "annee": 1978, "decennie": 1970, "pays": ["États-Unis"], "source": "IMDb" },
+  { "titre": "Kon-Tiki", "annee": 2012, "decennie": 2010, "pays": ["Pérou", "Norvège", "France"], "source": "IMDb" },
+  { "titre": "47 Meters Down: Uncaged", "annee": 2019, "decennie": 2010, "pays": ["États-Unis", "Royaume-Unis"], "source": "IMDb" },
+  { "titre": "Les Dents de la mer 3", "annee": 1983, "decennie": 1980, "pays": ["États-Unis"], "source": "IMDb" },
+  { "titre": "Open water - En eaux profondes", "annee": 2003, "decennie": 2000, "pays": ["États-Unis"], "source": "IMDb" },
+  { "titre": "Les Dents de la mer 4", "annee": 1987, "decennie": 1980, "pays": ["États-Unis"], "source": "IMDb" },
+  { "titre": "Sharknado", "annee": 2013, "decennie": 2010, "pays": ["États-Unis"], "source": "IMDb" },
+  { "titre": "Dark Tide", "annee": 2012, "decennie": 2010, "pays": ["États-Unis", "Royaume-Unis", "Afrique du Sud", "Allemagne", "France"], "source": "IMDb" },
+  { "titre": "Shark 3D", "annee": 2011, "decennie": 2010, "pays": ["États-Unis"], "source": "IMDb" },
+  { "titre": "Dérive mortelle", "annee": 2006, "decennie": 2000, "pays": ["Allemagne", "États-Unis"], "source": "IMDb" },
+  { "titre": "Bait", "annee": 2012, "decennie": 2010, "pays": ["Australie", "Singapour"], "source": "IMDb" },
+  { "titre": "The Reef", "annee": 2010, "decennie": 2010, "pays": ["Australie"], "source": "IMDb" },
+  { "titre": "Le monstre de l'océan rouge", "annee": 1984, "decennie": 1980, "pays": ["Italie", "France"], "source": "IMDb" },
+  { "titre": "Festin de requin", "annee": 2006, "decennie": 2000, "pays": ["États-Unis", "Corée du Sud"], "source": "IMDb" },
+  { "titre": "Les dents de la mort", "annee": 2003, "decennie": 2000, "pays": ["États-Unis"], "source": "IMDb" },
+  { "titre": "La mort au large", "annee": 1981, "decennie": 1980, "pays": ["Italie"], "source": "IMDb" },
+  { "titre": "Beach Shark", "annee": 2011, "decennie": 2010, "pays": ["États-Unis"], "source": "IMDb" },
+  { "titre": "Jurassic Shark: Terreur des mers", "annee": 2012, "decennie": 2010, "pays": ["Canada"], "source": "IMDb" },
+  { "titre": "En eaux très troubles", "annee": 2023, "decennie": 2020, "pays": ["États-Unis", "Chine"], "source": "IMDb" }
+
+]
