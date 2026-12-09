@@ -1,0 +1,10 @@
+[
+  { "date": "−400 Ma", "titre": "Apparition des requins", "texte": "Les premiers requins apparaissent dans le socéans il y a environ 400 millions d'années, bien avant les dinosaures.", "source": "MNHN"},
+  { "date": "−23 Ma", "titre": "Début de l'âge d'or du mégalodon", "texte": "Le mégalodon apparaît au début du Miocène. Ses dents fossiles sont retrouvées sur presque tous les continents.", "source": "Paleobiology Database" },
+  { "date": "−3,6 Ma", "titre": "Disparition du mégalodon", "texte": "Le mégalodon disparaît à la fin du Pliocène. Parmi les causes avancées : le refroidissement des océans et la raréfaction de ses proies.", "source": "Faune Sauvage" },
+  { "date": "1974", "titre": "Le roman Les Dents de la mer", "texte": "Peter Benchley publie le roman dont sera tiré le film.", "source": "IMDb" },
+  { "date": "1975", "titre": "Les Dents de la mer", "texte": "Le film de Steven Spielberg sort aux États-Unis. Il est souvent présenté comme le premier grand blockbuster d'été et marque durablement l'image du requin.", "source": "The Daily Jaws" },
+  { "date": "2018", "titre": "The Meg", "texte": "Le film met en scène un mégalodon géant, inspiré du roman Meg de Steve Alten. Dans la réalité, cet animal a disparu depuis des millions d'années.", "source": "IMDb" },
+  { "date": "2021", "titre": "Le vrai danger : le déclin des requins", "texte": "Une étude publiée dans Nature estime que les populations de requins et de raies océaniques ont chuté de 71 % depuis 1970.", "source": "Pacoureau et al., Nature, 2021" }
+
+]
