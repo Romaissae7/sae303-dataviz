@@ -1,0 +1,59 @@
+/* ===== Partie 2 : le monstre de cinéma ===== */
+
+/* --- DataViz 2 : frise, horizontale sur ordinateur --- */
+#frise {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 1rem 0;
+  margin: 0;
+}
+#frise button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 10rem;
+  padding: 0.75rem;
+  border: 2px solid #7BBDE8;
+  background: #002D56;
+  color: #F2F7FA;
+  cursor: pointer;
+  text-align: left;
+}
+#frise button[aria-pressed="true"] {
+  background: #950E0E;
+  border-color: #950E0E;
+}
+#frise .date { font-weight: bold; }
+
+/* --- DataViz 7 : mythe vs réalité --- */
+#mythe-boutons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+#mythe-boutons button {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #7BBDE8;
+  background: #002D56;
+  color: #F2F7FA;
+  cursor: pointer;
+}
+#mythe-boutons button[aria-pressed="true"] { background: #950E0E; border-color: #950E0E; }
+#mythe-graphique svg { width: 100%; height: auto; }
+#mythe-graphique .valeur { font-family: sans-serif; font-size: 14px; }
+
+/* --- Navigation au clavier : contour bien visible --- */
+#frise button:focus-visible,
+#mythe-boutons button:focus-visible {
+  outline: 3px solid #F2F7FA;
+  outline-offset: 2px;
+}
+#histogramme rect:focus { stroke: #002D56; stroke-width: 3; outline: none; }
+
+/* --- Mobile : contenu adapté --- */
+@media (max-width: 600px) {
+  /* Frise verticale */
+  #frise { flex-direction: column; overflow-x: visible; }
+  #frise button { width: 100%; }
+  /* Histogramme : on le fait défiler au lieu de l'écraser */
+  #histogramme { overflow-x: auto; }
+  #histogramme svg { min-width: 560px; }
+}

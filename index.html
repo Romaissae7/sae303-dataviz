@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="css/dataviz.css">
+  <link rel="stylesheet" href="css/cinema.css">
   <title>SAÉ 3.03 – DataViz</title>
 </head>
 <body>
@@ -12,8 +13,8 @@
 
   <section id="dataviz4">
   <h2>Depuis Jaws, le requin est devenu un genre</h2>
-  <p>Avant 1975, le requin n'était pas un héros de cinéma. Avec Les Dents de la mer, il devient une star de l'horreur, et plus d'une dizaine de films de requins sortent dans les années 2010. Pourtant, le requin du film mesure 25 pieds, soit 7,6 m, plus que n'importe quel grand blanc connu. Peter Benchley, l'auteur du roman, a lui-même regretté plus tard cette image du requin.</p>
-  <h3>Nombre de films de requins par décennie (liste IMDb).</h3>
+  <p>Avant 1975, le requin n'était pas un héros de cinéma : les années 1950 et 1960 ne comptent que quelques films. Avec <em>Les Dents de la mer</em>, il devient une star de l'horreur. Le genre prend de l'ampleur dans les années 2000 (22 films), explose dans les années 2010 (environ 70 films) et la décennie 2020, pas encore terminée, en compte déjà plus de 80.</p>
+  <h3>Nombre de films de requins par décennie (sources : IMDb et Rasia, 2026, Journal of Geek Studies)</h3>
   <div id="histogramme"></div>
   <details>
     <summary>Voir les données sous forme de tableau</summary>
@@ -25,7 +26,7 @@
 </details>
   <h3 id="titre-liste"></h3>
   <ul id="liste-films"></ul>
-  <p>Presque aucun film avant 1975. Puis Jaws lance le genre, et les années 2010 en comptent énormément.</p>
+  <p>Au total, la liste compte <span id="total-films"></span> films de requins entre 1950 et 2025. Les trois premiers sortent avant <em>Les Dents de la mer</em>, ensuite le genre ne cesse de grossir.</p>
 </section>
 
 <section id="dataviz2">
