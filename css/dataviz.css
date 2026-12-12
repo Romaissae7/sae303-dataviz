@@ -30,3 +30,11 @@
   #frise { flex-direction: column; overflow-x: visible; }
   #frise button { width: 100%; }
 }
+
+#mythe-boutons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+#mythe-boutons button {
+  padding: 0.5rem 0.75rem; border: 2px solid #7BBDE8;
+  background: #002D56; color: #F2F7FA; cursor: pointer;
+}
+#mythe-boutons button[aria-pressed="true"] { background: #950E0E; border-color: #950E0E; }
+#mythe-graphique svg { width: 100%; height: auto; }

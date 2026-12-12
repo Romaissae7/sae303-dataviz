@@ -35,7 +35,7 @@ async function dessinerHistogramme() {
       .attr('transform', `translate(${marge.gauche},0)`)
       .call(d3.axisLeft(y).ticks(5));
 
-    // Barres (sans animation pour l'instant)
+    // Barres 
     const barres = svg.selectAll('rect').data(donnees).join('rect')
       .attr('x', d => x(d[0]))
       .attr('width', x.bandwidth())
@@ -67,6 +67,9 @@ async function dessinerHistogramme() {
      .attr('y', d => y(d[1]))
      .attr('height', d => hauteur - marge.bas - y(d[1]));
 
+         // Tableau de données : alternative textuelle au graphique
+    d3.select('#tableau-films tbody').selectAll('tr').data(donnees).join('tr')
+      .html(d => `<th scope="row">${d[0]}s</th><td>${d[1]}</td>`);
 }
 
 dessinerHistogramme();

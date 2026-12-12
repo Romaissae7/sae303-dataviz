@@ -12,8 +12,17 @@
 
   <section id="dataviz4">
   <h2>Depuis Jaws, le requin est devenu un genre</h2>
-  <p>Nombre de films de requins par décennie (liste IMDb).</p>
+  <p>Avant 1975, le requin n'était pas un héros de cinéma. Avec Les Dents de la mer, il devient une star de l'horreur, et plus d'une dizaine de films de requins sortent dans les années 2010. Pourtant, le requin du film mesure 25 pieds, soit 7,6 m, plus que n'importe quel grand blanc connu. Peter Benchley, l'auteur du roman, a lui-même regretté plus tard cette image du requin.</p>
+  <h3>Nombre de films de requins par décennie (liste IMDb).</h3>
   <div id="histogramme"></div>
+  <details>
+    <summary>Voir les données sous forme de tableau</summary>
+    <table id="tableau-films">
+      <caption>Nombre de films de requins par décennie</caption>
+       <thead><tr><th scope="col">Décennie</th><th scope="col">Nombre de films</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</details>
   <h3 id="titre-liste"></h3>
   <ul id="liste-films"></ul>
   <p>Presque aucun film avant 1975. Puis Jaws lance le genre, et les années 2010 en comptent énormément.</p>
@@ -26,8 +35,18 @@
   <div id="frise-detail" aria-live="polite"></div>
 </section>
 
+<section id="dataviz7">
+  <h2>Le requin du cinéma est-il réaliste ?</h2>
+  <p>Choisis un film pour comparer la taille du requin à l'écran et dans la réalité.</p>
+  <div id="mythe-boutons"></div>
+  <div id="mythe-graphique"></div>
+  <p id="mythe-ratio" aria-live="polite"></p>
+  <p id="mythe-source"></p>
+</section>
+
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="js/dataviz4-films.js"></script>
 <script src="js/dataviz2-frise.js"></script>
+<script src="js/dataviz7-mythe-realite.js"></script>
 </body>
 </html>
