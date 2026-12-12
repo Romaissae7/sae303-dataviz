@@ -1,10 +1,12 @@
 // DataViz 4: histogramme du nombre de films de requins par décennie
 async function dessinerHistogramme() {
+    const duree = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800;
     //chargement des données
     const films = await d3.json('data/films.json');
 
     // On recalcule la décennie à partir de l'année (filet de sécurité)
     films.forEach(f => { f.decennie = Math.floor(f.annee / 10) * 10; });
+      document.querySelector('#total-films').textContent = films.length;
 
     // Compte des films par décennie : [[1970, 2], [1980, 4], ...]
     const donnees = d3.rollups(films, v => v.length, d=> d.decennie)
@@ -63,13 +65,18 @@ async function dessinerHistogramme() {
       .on('keydown', (event, d) => { if (event.key === 'Enter') afficherFilms(d[0]); });
 
     // Animation de montée
-    barres.transition().duration(800)
+    barres.transition().duration(duree)
      .attr('y', d => y(d[1]))
      .attr('height', d => hauteur - marge.bas - y(d[1]));
 
          // Tableau de données : alternative textuelle au graphique
     d3.select('#tableau-films tbody').selectAll('tr').data(donnees).join('tr')
       .html(d => `<th scope="row">${d[0]}s</th><td>${d[1]}</td>`);
+
+          // Sur mobile, on ouvre directement le tableau de données
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      document.querySelector('#dataviz4 details').open = true;
+    }
 }
 
 dessinerHistogramme();

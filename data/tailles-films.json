@@ -1,4 +1,4 @@
 [
-  { "film": "Les Dents de la mer", "annee": 1975, "espece": "Grand requin blanc", "tailleFilm": 7.6, "tailleReelle": 6, "source": "Film : le requin est estimé à 25 pieds (7,6 m). Réalité : les grands requin blancs ne dépassent pas environ 6 m (Université de Bristol et Swansea, 2020). On compare au maximum observé, pas à la moyenne." },
-  { "film": "The Meg", "annee": 2018, "espece": "Mégalodon", "tailleFilm": 20, "tailleReelle": 16, "source": "Film : 20 à 25 m selon le paléontologue Jack Cooper ( CBC, 2020), on garde le bas de la fourchette. Réalité : environ 16 m (Cooper et al., Scientific Reports, 2020)." }
+  { "film": "Les Dents de la mer", "annee": 1975, "espece": "Grand requin blanc", "tailleFilm": 7.6, "tailleReelle": 6, "source": "Film : le requin est estimé à 25 pieds (7,6 m). Réalité : les grands requins blancs ne dépassent pas environ 6 m (Université de Bristol et Swansea, 2020). On compare au maximum observé, pas à la moyenne." },
+  { "film": "The Meg", "annee": 2018, "espece": "Mégalodon", "tailleFilm": 20, "tailleReelle": 16, "source": "Film : 20 à 25 m selon le paléontologue Jack Cooper (CBC, 2020), on garde le bas de la fourchette. Réalité : environ 16 m (Cooper et al., Scientific Reports, 2020)." }
 ]

@@ -1,5 +1,6 @@
 // DataViz 7 : taille du requin dans le film vs dans la réalité
 async function dessinerMythe() {
+  const duree = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600;
   const tous = await d3.json('data/tailles-films.json');
   // On ignore les films dont les tailles ne sont pas encore remplies
   const films = tous.filter(f => f.tailleFilm > 0 && f.tailleReelle > 0);
@@ -38,7 +39,7 @@ async function dessinerMythe() {
       .attr('y', d => y(d[0]))
       .attr('height', y.bandwidth())
       .attr('fill', d => d[2])
-      .transition().duration(600)
+      .transition().duration(duree)
       .attr('width', d => x(d[1]) - x(0));
 
     svg.selectAll('.valeur').data(donnees, d => d[0]).join('text')
@@ -46,7 +47,7 @@ async function dessinerMythe() {
       .attr('x', d => x(d[1]) + 6)
       .attr('y', d => y(d[0]) + y.bandwidth() / 2)
       .attr('dy', '0.35em')
-      .text(d => `${d[1]} m`);
+      .text(d => `${String(d[1]).replace('.', ',')} m`);
 
     const ratio = film.tailleFilm / film.tailleReelle;
     const ratioTexte = ratio.toFixed(1).replace('.', ',');
