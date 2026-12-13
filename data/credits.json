@@ -1,0 +1,50 @@
+[
+  {
+    "categorie": "Données scientifiques (Partie 3)",
+    "titre": "International Shark Attack File (ISAF)",
+    "auteur": "Florida Museum of Natural History",
+    "annee": "2024",
+    "licence": "Données scientifiques citées dans le cadre de la SAÉ 3.03",
+    "lien": "https://www.floridamuseum.ufl.edu/shark-attacks/"
+  },
+  {
+    "categorie": "Données scientifiques (Partie 3)",
+    "titre": "Global catches, exploitation rates, and rebuilding options for sharks (63 à 273 millions de requins tués/an)",
+    "auteur": "Worm et al., Marine Policy",
+    "annee": "2013",
+    "licence": "Publication scientifique citée",
+    "lien": "https://doi.org/10.1016/j.marpol.2012.12.034"
+  },
+  {
+    "categorie": "Données scientifiques (Partie 3)",
+    "titre": "Half a century of global decline in oceanic sharks and rays (-71 % depuis 1970)",
+    "auteur": "Pacoureau et al., Nature",
+    "annee": "2021",
+    "licence": "Publication scientifique citée",
+    "lien": "https://doi.org/10.1038/s41586-020-03173-9"
+  },
+  {
+    "categorie": "Données paléontologiques (Partie 1)",
+    "titre": "Occurrences fossiles d'Otodus megalodon et dimensions comparées",
+    "auteur": "Paleobiology Database / Université de Bristol / Florida Museum",
+    "annee": "2020–2026",
+    "licence": "Base de données scientifique ouverte (CC BY)",
+    "lien": "https://paleobiodb.org/"
+  },
+  {
+    "categorie": "Données cinéma (Partie 2)",
+    "titre": "Base de films de requins et tailles à l'écran",
+    "auteur": "IMDb / Rasia (2026), Journal of Geek Studies / Cooper et al. (2020)",
+    "annee": "2020–2026",
+    "licence": "Données documentaires citées dans le cadre pédagogique",
+    "lien": "https://www.imdb.com/"
+  },
+  {
+    "categorie": "Bibliothèques et fonds de carte",
+    "titre": "D3.js (v7), Leaflet & CartoDB Dark Matter",
+    "auteur": "Mike Bostock / Volodymyr Agafonkin / OpenStreetMap & CARTO",
+    "annee": "2024",
+    "licence": "Licences libres ISC / BSD-2-Clause / ODbL & CC BY 3.0",
+    "lien": "https://d3js.org/"
+  }
+]
