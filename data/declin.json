@@ -1,0 +1,20 @@
+{
+  "variationPct": -71,
+  "indiceDepart": 100,
+  "indiceActuel": 29,
+  "anneeDepart": 1970,
+  "source": "Pacoureau et al., Nature, 2021",
+  "points": [
+    { "annee": 1970, "indice": 100 },
+    { "annee": 1975, "indice": 92 },
+    { "annee": 1980, "indice": 82 },
+    { "annee": 1985, "indice": 71 },
+    { "annee": 1990, "indice": 61 },
+    { "annee": 1995, "indice": 52 },
+    { "annee": 2000, "indice": 44 },
+    { "annee": 2005, "indice": 38 },
+    { "annee": 2010, "indice": 33 },
+    { "annee": 2015, "indice": 30 },
+    { "annee": 2020, "indice": 29 }
+  ]
+}
