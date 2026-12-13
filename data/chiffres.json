@@ -1,0 +1,15 @@
+{
+  "deces": {
+    "min": 5,
+    "max": 10,
+    "texte": "5 à 10 décès par an",
+    "source": "ISAF (Florida Museum)"
+  },
+  "requinsTues": {
+    "estimation": 100000000,
+    "min": 63000000,
+    "max": 273000000,
+    "texte": "environ 100 millions par an (63 à 273 millions)",
+    "source": "Worm et al., 2013"
+  }
+}
