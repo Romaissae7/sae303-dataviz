@@ -1,1 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/dataviz.css">
+  <title>Mentions légales et crédits — The Meg Girls (SAÉ 3.03)</title>
+</head>
+<body class="page-mentions">
+  <header>
+    <nav aria-label="Retour au site">
+      <a href="index.html">← Retour au projet « Du géant préhistorique au monstre de cinéma »</a>
+    </nav>
+    <h1>Mentions légales, sources et crédits</h1>
+  </header>
 
+  <main>
+    <section>
+      <h2>1. Éditrices du site</h2>
+      <p>
+        Ce site web de datavisualisation a été conçu et réalisé dans le cadre de la <strong>SAÉ 3.03</strong>
+        (BUT Métiers du Multimédia et de l’Internet) par le groupe <strong>The Meg Girls</strong> :
+      </p>
+      <ul>
+        <li><strong>Romaissae</strong> — Partie 1 : Le géant préhistorique</li>
+        <li><strong>Yamina</strong> — Partie 2 : Le monstre de cinéma</li>
+        <li><strong>Carine</strong> — Partie 3 : La réalité des chiffres et mentions légales</li>
+      </ul>
+      <p>Responsable de la publication (cadre pédagogique) : équipe étudiante The Meg Girls.</p>
+    </section>
+
+    <section>
+      <h2>2. Hébergement</h2>
+      <p>
+        Le site est hébergé gratuitement par <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St,
+        San Francisco, CA 94107, États-Unis — <a href="https://pages.github.com/" target="_blank" rel="noopener">pages.github.com</a>).
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Données personnelles et cookies</h2>
+      <p>
+        Ce site est un projet pédagogique statique : <strong>aucune donnée personnelle n’est collectée</strong>,
+        aucun formulaire n’est utilisé et aucun cookie publicitaire ou outil de mesure d’audience n’est déposé.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Sources scientifiques, médias et licences</h2>
+      <p>
+        L’ensemble des données et outils utilisés respectent les licences libres ou le droit de courte citation pédagogique :
+      </p>
+      <ul id="credits-liste"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script>
+    // Charge data/credits.json et affiche chaque source avec son auteur et sa licence
+    async function afficherCredits() {
+      try {
+        const credits = await d3.json('data/credits.json');
+        d3.select('#credits-liste')
+          .selectAll('li')
+          .data(credits)
+          .join('li')
+          .html(c =>
+            `<strong>${c.categorie} — ${c.titre}</strong> : ${c.auteur} (${c.annee}) — <em>${c.licence}</em> (<a href="${c.lien}" target="_blank" rel="noopener">consulter</a>)`
+          );
+      } catch (erreur) {
+        console.error('Erreur de chargement des crédits :', erreur);
+      }
+    }
+
+    afficherCredits();
+  </script>
+</body>
+</html>
