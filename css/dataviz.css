@@ -177,3 +177,60 @@ input[type="range"] {
   transition: background-color 0.2s ease;
 }
 .btn-rouge:hover { background: #B81414; }
+
+/* ===== Comparateur de taille : vraies silhouettes SVG ===== */
+.tailles-ligne { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 1rem 0 0.5rem; }
+#tailles .animal { margin: 0; text-align: center; cursor: pointer; border-radius: 10px; }
+#tailles .animal:hover, #tailles .animal:focus-visible { background: rgba(123, 189, 232, 0.12); }
+#tailles .silhouette { display: flex; align-items: flex-end; justify-content: center; }
+#tailles .animal svg { display: block; max-width: none; color: var(--bleu-clair); fill: currentColor; filter: drop-shadow(0 0 10px rgba(123, 189, 232, 0.45)); }
+#tailles .animal svg path, #tailles .animal svg g { fill: currentColor; }
+#tailles figcaption { display: flex; flex-direction: column; margin-top: 0.5rem; font-size: 0.8rem; line-height: 1.3; }
+#tailles figcaption strong { font-size: 0.95rem; }
+#tailles .animal { opacity: 0; transform: translateX(-24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+#tailles .animal.visible { opacity: 1; transform: none; }
+
+/* ===== Frise : ligne horizontale avec des points (non proportionnelle) ===== */
+#frise { position: relative; display: flex; justify-content: space-between; gap: 0.25rem; margin: 1.5rem 0 1rem; padding: 0; list-style: none; }
+#frise::before { content: ""; position: absolute; left: 4%; right: 4%; top: 2.55rem; height: 3px; background: var(--bleu-clair); opacity: 0.6; border-radius: 2px; }
+#frise li { flex: 1; min-width: 0; }
+#frise li button {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  width: 100%; height: auto; padding: 0.25rem 0; border: 0; background: transparent; color: var(--texte);
+  font: inherit; cursor: pointer;
+}
+#frise li button:hover { background: transparent; }
+#frise li button[aria-pressed="true"] { background: transparent; }
+#frise .date { font-size: 0.78rem; font-weight: 700; color: var(--bleu-clair); letter-spacing: 0.04em; text-align: center; }
+#frise .point { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--bleu-clair); background: var(--bleu-abysse); transition: transform 0.2s ease, background-color 0.2s ease; position: relative; z-index: 1; }
+#frise li.cinema .point { border-color: #FF8A8A; }
+#frise button:hover .point { transform: scale(1.2); }
+#frise button[aria-pressed="true"] .point { background: var(--bleu-clair); transform: scale(1.3); }
+#frise li.cinema button[aria-pressed="true"] .point { background: var(--rouge); border-color: #FF8A8A; }
+#frise button[aria-pressed="true"] .date { color: var(--texte); }
+#frise .titre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Carte : mer bleu nuit, continents bleu clair */
+#map { background: var(--bleu-abysse); }
+.leaflet-container { background: var(--bleu-abysse); font: inherit; }
+
+@media (max-width: 600px) {
+  .tailles-ligne { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  #tailles .animal { display: flex; align-items: center; gap: 1rem; text-align: left; width: 100%; }
+  #tailles .silhouette { flex: 0 0 auto; }
+  /* Frise verticale sur mobile */
+  #frise { flex-direction: column; gap: 0.25rem; }
+  #frise::before { left: 5.6rem; right: auto; top: 1rem; bottom: 1rem; width: 3px; height: auto; }
+  #frise li button { flex-direction: row; justify-content: flex-start; gap: 1rem; text-align: left; }
+  #frise .date { width: 4.5rem; text-align: right; }
+  #frise .titre { position: static; width: auto; height: auto; clip: auto; white-space: normal; font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tailles .animal { opacity: 1; transform: none; transition: none; }
+  #frise .point { transition: none; }
+}
+
+/* ===== Vidéo de la dent ===== */
+.dent-video-bloc { width: min(720px, 100%); margin: 0 auto; }
+.dent-video-bloc[hidden], .dent-scene[hidden] { display: none; }
+#dent-video { width: 100%; border: 1px solid var(--bordure); border-radius: var(--rayon); background: #001A33; }
