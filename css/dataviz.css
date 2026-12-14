@@ -239,3 +239,22 @@ input[type="range"] {
 .dent-3d-bloc { width: min(520px, 100%); margin: 0 auto; }
 .dent-3d-bloc[hidden] { display: none; }
 #dent-modele { width: 100%; height: 360px; border: 1px solid var(--bordure); border-radius: var(--rayon); background: radial-gradient(circle at 50% 40%, rgba(123, 189, 232, 0.3), rgba(0, 26, 51, 0.85)); --poster-color: transparent; }
+
+/* ===== Comparateur : silhouette allumée au curseur ===== */
+#tailles .animal { opacity: 0.4; filter: grayscale(0.3); transition: opacity 0.4s ease, transform 0.7s ease, filter 0.4s ease; }
+#tailles .animal.visible { opacity: 0.4; }
+#tailles .animal.visible.active { opacity: 1; filter: none; }
+#tailles .animal.active svg { color: #FFFFFF; filter: drop-shadow(0 0 14px rgba(123, 189, 232, 0.95)) drop-shadow(0 0 30px rgba(123, 189, 232, 0.6)); }
+#tailles .animal.active figcaption strong { color: var(--bleu-clair); }
+#tailles .animal.visible { transform: none; }
+
+.reperes { position: relative; height: 2.6rem; margin: -0.5rem 0.5rem 0.75rem; }
+.repere {
+  position: absolute; top: 0; transform: translateX(-50%);
+  padding: 0.15rem 0.4rem; border: 0; border-radius: 6px; background: transparent;
+  color: var(--bleu-clair); font: inherit; font-size: 0.72rem; line-height: 1.2; text-align: center; cursor: pointer; max-width: 6.5rem;
+}
+.repere::before { content: ""; display: block; width: 2px; height: 8px; margin: 0 auto 3px; background: var(--bleu-clair); }
+.repere:hover, .repere:focus-visible { color: var(--texte); }
+@media (max-width: 600px) { .repere { font-size: 0.62rem; max-width: 4.2rem; } .reperes { margin-inline: 0; } }
+@media (prefers-reduced-motion: reduce) { #tailles .animal { transition: none; } }
