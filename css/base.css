@@ -1,0 +1,77 @@
+/* ===== 1. Variables ===== */
+:root {
+  --bleu-clair: #7BBDE8;
+  --bleu-nuit: #033144;
+  --bleu-abysse: #002D56;
+  --rouge: #950E0E;
+  --texte: #F2F7FA;
+  --bordure: #1F5A80;
+  --rayon: 12px;
+  --espace: 1.5rem;
+  color-scheme: dark;
+}
+
+/* ===== 2. Base ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--texte);
+  background: linear-gradient(var(--bleu-nuit), var(--bleu-abysse));
+}
+h2 { margin-top: 0; line-height: 1.2; }
+a { color: var(--bleu-clair); }
+:focus-visible { outline: 3px solid var(--texte); outline-offset: 2px; }
+
+/* ===== 3. En-tête ===== */
+.menu, .menu nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.menu { justify-content: space-between; padding: 1rem 4%; background: var(--bleu-abysse); }
+.hero {
+  padding: 5rem 4%;
+  background: radial-gradient(circle at 75% 40%, #1A7F9E, var(--bleu-nuit) 65%);
+}
+.hero h1 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* ===== 4. Mise en page ===== */
+main, .page-mentions { max-width: 1280px; margin: auto; padding: var(--espace); }
+.partie {
+  margin: 3rem 0 var(--espace);
+  color: var(--bleu-clair);
+  text-align: center;
+  text-transform: uppercase;
+  scroll-margin-top: 1rem;
+}
+/* Deux colonnes sur ordinateur */
+.grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace); }
+.carte-bloc {
+  margin-bottom: var(--espace);
+  padding: var(--espace);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--bleu-abysse);
+}
+
+/* ===== 5. Face-à-face et conclusion ===== */
+.duel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espace); }
+.duel > div { padding: 1rem; border: 1px solid var(--bordure); border-radius: var(--rayon); }
+.duel .choc { border-color: var(--rouge); }
+.chiffre { margin: 0; font-size: 2.5rem; font-weight: 700; }
+.source { color: var(--bleu-clair); font-size: .85rem; }
+.conclusion { border-color: var(--rouge); text-align: center; }
+
+/* ===== 6. Tablette et mobile ===== */
+@media (max-width: 900px) {
+  .grille, .duel { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
