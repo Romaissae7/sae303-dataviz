@@ -234,3 +234,8 @@ input[type="range"] {
 .dent-video-bloc { width: min(720px, 100%); margin: 0 auto; }
 .dent-video-bloc[hidden], .dent-scene[hidden] { display: none; }
 #dent-video { width: 100%; border: 1px solid var(--bordure); border-radius: var(--rayon); background: #001A33; }
+
+/* ===== Modèle 3D de la dent ===== */
+.dent-3d-bloc { width: min(520px, 100%); margin: 0 auto; }
+.dent-3d-bloc[hidden] { display: none; }
+#dent-modele { width: 100%; height: 360px; border: 1px solid var(--bordure); border-radius: var(--rayon); background: radial-gradient(circle at 50% 40%, rgba(123, 189, 232, 0.3), rgba(0, 26, 51, 0.85)); --poster-color: transparent; }
