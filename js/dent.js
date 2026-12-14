@@ -35,3 +35,24 @@
 
   boucle();
 })();
+
+/* Vidéo de la dent : si le fichier assets/video/dent-megalodon.mp4 existe sur le site,
+   on affiche la vraie vidéo à la place de la dent dessinée. Sinon rien ne change.
+   Aucune lecture automatique : c'est une règle d'accessibilité (la vidéo démarre au clic). */
+(function () {
+  const bloc = document.querySelector('#dent-video-bloc');
+  const scene = document.querySelector('.dent-scene');
+  const aide = document.querySelector('.dent-aide');
+  const source = document.querySelector('#dent-video source');
+  if (!bloc || !scene || !source) return;
+
+  fetch(source.getAttribute('src'), { method: 'HEAD' })
+    .then(reponse => {
+      if (!reponse.ok) return;
+      bloc.hidden = false;
+      scene.hidden = true;
+      if (aide) aide.hidden = true;
+      document.querySelector('#dent-video').load();
+    })
+    .catch(() => { /* pas de vidéo : on garde la dent dessinée */ });
+})();
