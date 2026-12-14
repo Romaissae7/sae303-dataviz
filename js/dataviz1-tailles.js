@@ -19,10 +19,11 @@ async function dessinerTailles() {
   const tailles = {};
   animaux.forEach(a => { tailles[a.id] = (a.min + a.max) / 2; });
 
-  curseur.min = mega.min;
-  curseur.max = mega.max;
+  // Le curseur va de 0 à 20 m : à chaque taille, l'animal correspondant s'allume
+  curseur.min = 0;
+  curseur.max = 20;
   curseur.step = 0.5;
-  curseur.value = tailles.megalodon;
+  curseur.value = 17.5;
 
   // Format français : 17,5 m
   const format = n => n.toLocaleString('fr-FR') + ' m';
@@ -53,9 +54,6 @@ async function dessinerTailles() {
     figure.append(boite, legende);
     zone.append(figure);
 
-    figure.addEventListener('click', () => afficherDetail(a));
-    figure.addEventListener('mouseenter', () => afficherDetail(a));
-    figure.addEventListener('focus', () => afficherDetail(a));
     return { a, figure, svg };
   });
 
@@ -81,31 +79,72 @@ async function dessinerTailles() {
     });
   }
 
-  // Détail d'un animal sous le graphique
-  function afficherDetail(a) {
-    let texte = `<h3>${a.nom} : ${fourchette(a)}</h3>`;
-    if (a.id === 'megalodon') {
-      texte += `<p>Dessiné ici à ${format(tailles.megalodon)}, une estimation : on ne connaît presque que ses dents et quelques vertèbres, d'où la fourchette.</p>`;
-    } else {
-      texte += `<p>Taille représentée à l'échelle réelle.</p>`;
-    }
-    texte += `<p class="source">Source : ${a.source}</p>`;
-    detail.innerHTML = texte;
+  // Animal "allumé" pour une taille donnée : celui dont la fourchette contient la valeur
+  // (petite tolérance de 0,5 m pour la plongeuse, qui n'a qu'une seule valeur)
+  function animalPourTaille(v) {
+    return animaux.find(a => v >= a.min - (a.min === a.max ? 0.5 : 0) && v <= a.max + (a.min === a.max ? 0.5 : 0)) || null;
   }
 
-  // Curseur : change la taille du mégalodon (la fourchette montre l'incertitude)
+  // Détail d'un animal sous le graphique
+  function afficherDetail(a) {
+    detail.innerHTML = `<h3>${a.nom} : ${fourchette(a)}</h3><p>${a.description || ''}</p><p class="source">Source : ${a.source}</p>`;
+  }
+
+  // Allume la silhouette choisie et éteint les autres
+  function allumer(a) {
+    figures.forEach(f => {
+      const actif = a && f.a.id === a.id;
+      f.figure.classList.toggle('active', actif);
+      f.figure.setAttribute('aria-current', actif ? 'true' : 'false');
+    });
+    zone.classList.toggle('aucun', !a);
+  }
+
+  // Curseur : change la taille mesurée et allume l'animal correspondant
   function majCurseur() {
-    tailles.megalodon = +curseur.value;
-    sortieCurseur.textContent = format(tailles.megalodon);
+    const v = +curseur.value;
+    sortieCurseur.textContent = format(v);
+    // Le mégalodon est dessiné à la taille du curseur tant qu'on reste dans sa fourchette (incertitude scientifique)
+    tailles.megalodon = (v >= mega.min && v <= mega.max) ? v : (mega.min + mega.max) / 2;
     dimensionner();
-    afficherDetail(mega);
+    const a = animalPourTaille(v);
+    allumer(a);
+    if (a) {
+      afficherDetail(a);
+    } else {
+      const avant = [...animaux].reverse().find(x => x.max < v);
+      const apres = animaux.find(x => x.min > v);
+      detail.innerHTML = `<h3>${format(v)}</h3><p>Aucun de nos animaux ne mesure exactement ${format(v)}. ${avant ? `Plus petit : ${avant.nom.toLowerCase()} (${fourchette(avant)}). ` : ''}${apres ? `Plus grand : ${apres.nom.toLowerCase()} (${fourchette(apres)}).` : ''}</p>`;
+    }
   }
   curseur.addEventListener('input', majCurseur);
   window.addEventListener('resize', dimensionner);
 
+  // Repères sous le curseur : un bouton par animal, placé à sa taille (cliquable)
+  const reperes = document.querySelector('#tailles-reperes');
+  if (reperes) {
+    reperes.innerHTML = '';
+    animaux.forEach(a => {
+      const milieu = (a.min + a.max) / 2;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'repere';
+      b.style.left = `${(milieu / 20) * 100}%`;
+      b.textContent = a.nom;
+      b.addEventListener('click', () => { curseur.value = milieu; majCurseur(); });
+      reperes.append(b);
+    });
+  }
+
+  // Clic ou survol d'une silhouette : on place le curseur sur sa taille
+  figures.forEach(({ a, figure }) => {
+    const aller = () => { curseur.value = (a.min + a.max) / 2; majCurseur(); };
+    figure.addEventListener('click', aller);
+    figure.addEventListener('focus', aller);
+  });
+
   dimensionner();
-  sortieCurseur.textContent = format(tailles.megalodon);
-  afficherDetail(mega);
+  majCurseur();
 
   // Animation : les silhouettes arrivent en nageant quand la zone apparaît à l'écran
   const observateur = new IntersectionObserver(entrees => {
