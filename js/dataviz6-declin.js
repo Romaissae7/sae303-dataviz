@@ -87,17 +87,23 @@ async function dessinerDeclin() {
       .x(d => x(d.annee))
       .y(d => y(d.indice));
 
+    // Dégradé rouge qui s'estompe vers le bas (comme la maquette)
+    const defs = svg.append('defs');
+    const degrade = defs.append('linearGradient').attr('id', 'degrade-declin').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+    degrade.append('stop').attr('offset', '0%').attr('stop-color', '#C41818').attr('stop-opacity', 0.85);
+    degrade.append('stop').attr('offset', '100%').attr('stop-color', '#950E0E').attr('stop-opacity', 0.05);
+
     svg.append('path')
       .datum(declin.points)
-      .attr('fill', 'rgba(149, 14, 14, 0.35)')
-      .attr('d', aire);
+      .attr('fill', 'url(#degrade-declin)')
+      .attr('d', aire.curve(d3.curveMonotoneX));
 
     svg.append('path')
       .datum(declin.points)
       .attr('fill', 'none')
-      .attr('stroke', '#950E0E')
-      .attr('stroke-width', 2.5)
-      .attr('d', ligne);
+      .attr('stroke', '#FF5A5A')
+      .attr('stroke-width', 3)
+      .attr('d', ligne.curve(d3.curveMonotoneX));
   }
 
   // 4. Ailerons SVG qui s'atténuent au scroll sur ordinateur (masqués sur mobile)
