@@ -155,3 +155,12 @@ input[type="range"] {
     transition: none;
   }
 }
+
+/* ===== Dent : couches empilées pour donner du volume ===== */
+#dent-3d { position: relative; }
+#dent-3d .couche {
+  position: absolute; inset: 8% 25%;
+  width: 50%; height: 84%;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+}
+#mythe-ratio { font-size: 1.15rem; font-weight: 700; }
