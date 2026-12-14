@@ -1,4 +1,4 @@
-import { Map as CarteLeaflet, TileLayer, CircleMarker, LayerGroup } from 'leaflet';
+import { Map as CarteLeaflet, GeoJSON, CircleMarker, LayerGroup } from 'leaflet';
 
 // DataViz 3 : carte des fossiles de mégalodon
 async function dessinerCarte() {
@@ -26,11 +26,11 @@ async function dessinerCarte() {
   }
 
   // Création de la carte
-  const carte = new CarteLeaflet('map', { scrollWheelZoom: false }).setView([25, 0], 2);
-  new TileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-    maxZoom: 8
-  }).addTo(carte);
+  const carte = new CarteLeaflet('map', { scrollWheelZoom: false, minZoom: 1, maxBounds: [[-60, -190], [85, 200]], worldCopyJump: false }).setView([25, 10], 2);
+  // Fond de carte : les continents (Natural Earth) en bleu clair sur la mer bleu nuit, sans appel à un serveur de tuiles
+  const monde = await (await fetch('data/monde.json')).json();
+  new GeoJSON(monde, { style: { fillColor: '#7BBDE8', fillOpacity: 1, color: '#4E8EA2', weight: 0.6 }, interactive: false }).addTo(carte);
+  carte.attributionControl.addAttribution('Fond de carte : Natural Earth');
   const marqueurs = new LayerGroup().addTo(carte);
 
   // Texte accessible en français à la place du "Map" par défaut
@@ -69,7 +69,7 @@ async function dessinerCarte() {
     marqueurs.clearLayers();
     visibles.forEach(f => {
       new CircleMarker([f.lat, f.lng], {
-        radius: 6, color: '#F2F7FA', weight: 1, fillColor: '#7BBDE8', fillOpacity: 0.85
+        radius: 6, color: '#F2F7FA', weight: 2, fillColor: '#033144', fillOpacity: 1
       })
         .bindPopup(`<strong>${nomPays(f.pays)}</strong> ${f.lieu}<br>Âge : ${f.ageMin} à ${f.ageMax} Ma<br><small>${f.ref}</small>`)
         .addTo(marqueurs);
