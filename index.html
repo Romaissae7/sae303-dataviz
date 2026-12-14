@@ -62,6 +62,11 @@
     <section class="carte-bloc intro-dent" id="dent" aria-labelledby="dent-title">
       <h2 id="dent-title">Une vraie dent de mégalodon</h2>
       <p class="texte">Le requin est l’une des créatures les plus redoutées de la planète. Mais cette peur repose-t-elle sur des faits scientifiques ou sur une construction médiatique ? Pour commencer, observez une dent de mégalodon (<em>Otodus megalodon</em>), disparu il y a environ 3,6 millions d’années, et faites-la tourner.</p>
+      <!-- Modèle 3D (Smithsonian, CC0) : si assets/dent-megalodon.glb existe, il remplace la dent dessinée -->
+      <div class="dent-3d-bloc" id="dent-3d-bloc" hidden>
+        <model-viewer id="dent-modele" alt="Dent fossile de mégalodon en 3D, que l'on peut faire tourner" camera-controls auto-rotate touch-action="pan-y" shadow-intensity="1" interaction-prompt="auto" loading="lazy"></model-viewer>
+        <p class="source">Modèle 3D : <em>Carcharocles megalodon</em> (USNM V10333), National Museum of Natural History, Smithsonian Institution, CC0.</p>
+      </div>
       <!-- Vidéo de la dent : si assets/video/dent-megalodon.mp4 existe, elle remplace la dent dessinée -->
       <figure class="dent-video-bloc" id="dent-video-bloc" hidden>
         <video id="dent-video" controls muted loop playsinline preload="metadata" aria-label="Vidéo d'une dent fossile de mégalodon que l'on fait tourner">
