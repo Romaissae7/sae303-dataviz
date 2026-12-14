@@ -1,48 +1,157 @@
 /* ===== Graphiques ===== */
-svg { display: block; width: 100%; height: auto; color: var(--texte); }
-svg text { fill: var(--texte); }
-canvas { max-width: 100%; }
-input[type="range"] { display: block; width: 100%; accent-color: var(--bleu-clair); }
+#tailles svg,
+#histogramme svg,
+#mythe-graphique svg,
+#films-attaques svg,
+#declin-graphique svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--texte);
+}
+
+#tailles svg text,
+#histogramme svg text,
+#mythe-graphique svg text,
+#films-attaques svg text,
+#declin-graphique svg text {
+  fill: var(--texte);
+}
+
+.visuel-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+  accent-color: var(--bleu-clair);
+  cursor: pointer;
+}
 
 /* ===== Carte ===== */
-#map { height: 450px; border-radius: 8px; }
-#map svg { width: auto; }
+#map {
+  height: 450px;
+  margin-top: 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#map svg {
+  width: auto;
+  height: auto;
+}
 
 /* ===== Boutons ===== */
-#frise button, #mythe-boutons button, #films-attaques-mobile button {
+#frise button,
+#mythe-boutons button,
+#films-attaques-mobile button {
   border: 2px solid var(--bleu-clair);
   border-radius: 6px;
   background: var(--bleu-abysse);
   color: var(--texte);
   font: inherit;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
+
+#frise button:hover,
+#mythe-boutons button:hover,
+#films-attaques-mobile button:hover {
+  background: var(--bleu-nuit);
+}
+
 #frise button[aria-pressed="true"],
 #mythe-boutons button[aria-pressed="true"],
 #films-attaques-mobile button[aria-pressed="true"] {
   border-color: var(--rouge);
   background: var(--rouge);
+  font-weight: 600;
 }
-#mythe-boutons, #films-attaques-mobile { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-#mythe-boutons button, #films-attaques-mobile button { padding: .5rem .75rem; }
+
+#mythe-boutons,
+#films-attaques-mobile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#mythe-boutons button,
+#films-attaques-mobile button {
+  padding: 0.5rem 0.75rem;
+}
 
 /* ===== Frise : grille compacte ===== */
 #frise {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-  gap: .75rem;
-  margin: 0;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
   padding: 0;
   list-style: none;
 }
-#frise button { display: flex; flex-direction: column; width: 100%; height: 100%; padding: .75rem; text-align: left; }
-#frise .date { font-weight: 700; }
+
+#frise button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+#frise .date {
+  font-weight: 700;
+  color: var(--bleu-clair);
+}
+
+#frise button[aria-pressed="true"] .date {
+  color: var(--texte);
+}
+
+#frise-detail,
+#tailles-detail,
+#films-attaques-info {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--bleu-clair);
+  border-radius: 0 8px 8px 0;
+  background: rgba(3, 49, 68, 0.65);
+}
 
 /* ===== Adaptation écrans ===== */
 @media (min-width: 601px) {
-  #films-attaques-mobile { display: none; }
+  #films-attaques-mobile {
+    display: none;
+  }
 }
+
 @media (max-width: 600px) {
-  #frise { grid-template-columns: 1fr; }
-  #map { height: 320px; }
+  #frise {
+    grid-template-columns: 1fr;
+  }
+
+  #map {
+    height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #frise button,
+  #mythe-boutons button,
+  #films-attaques-mobile button {
+    transition: none;
+  }
 }
