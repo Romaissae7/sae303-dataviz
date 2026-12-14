@@ -56,3 +56,33 @@
     })
     .catch(() => { /* pas de vidéo : on garde la dent dessinée */ });
 })();
+
+/* Modèle 3D de la dent (Smithsonian, CC0) avec <model-viewer> :
+   si le fichier assets/dent-megalodon.glb existe, on charge model-viewer et on l'affiche
+   à la place de la dent dessinée. Sinon, rien ne change. */
+(function () {
+  const bloc = document.querySelector('#dent-3d-bloc');
+  const modele = document.querySelector('#dent-modele');
+  const scene = document.querySelector('.dent-scene');
+  const aide = document.querySelector('.dent-aide');
+  if (!bloc || !modele || !scene) return;
+
+  const fichier = 'assets/dent-megalodon.glb';
+  fetch(fichier, { method: 'HEAD' })
+    .then(reponse => {
+      if (!reponse.ok) return;
+      // On charge la bibliothèque seulement si le modèle existe
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+      document.head.append(script);
+      modele.setAttribute('src', fichier);
+      bloc.hidden = false;
+      scene.hidden = true;
+      if (aide) aide.textContent = 'Glisse avec la souris ou le doigt pour faire tourner la dent.';
+      // Le modèle 3D est prioritaire sur la vidéo
+      const video = document.querySelector('#dent-video-bloc');
+      if (video) video.hidden = true;
+    })
+    .catch(() => { /* pas de modèle : on garde la dent dessinée */ });
+})();
