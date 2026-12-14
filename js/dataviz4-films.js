@@ -15,11 +15,13 @@ async function dessinerHistogramme() {
 
   // Chiffres des textes, calculés à partir des données
   const nb = Object.fromEntries(donnees);
-  document.querySelector('#n-2000').textContent = nb[2000];
-  document.querySelector('#n-2010').textContent = nb[2010];
-  document.querySelector('#n-2020').textContent = nb[2020];
-  document.querySelector('#n-avant').textContent = films.filter(f => f.annee < 1970).length;
-  document.querySelector('#total-films').textContent = films.length;
+  // Écrit un chiffre dans le texte (sans erreur si l'élément n'existe pas dans la page)
+  const ecrire = (id, valeur) => { const el = document.querySelector(id); if (el) el.textContent = valeur; };
+  ecrire('#n-2000', nb[2000]);
+  ecrire('#n-2010', nb[2010]);
+  ecrire('#n-2020', nb[2020]);
+  ecrire('#n-avant', films.filter(f => f.annee < 1970).length);
+  ecrire('#total-films', films.length);
 
   const largeur = 700, hauteur = 400;
   const marge = { haut: 20, droite: 20, bas: 40, gauche: 40 };
@@ -84,7 +86,7 @@ async function dessinerHistogramme() {
 
   // Sur mobile, on ouvre directement le tableau de données
   if (window.matchMedia('(max-width: 600px)').matches) {
-    document.querySelector('#dataviz4 details').open = true;
+    const det = document.querySelector('#dataviz4 details'); if (det) det.open = true;
   }
 }
 
