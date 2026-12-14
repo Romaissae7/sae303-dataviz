@@ -40,7 +40,7 @@ async function dessinerFilmsAttaques() {
     const estMobile = window.innerWidth <= 600;
     const pointsAttaques = donnees.filter(d => d.attaques !== null);
 
-    const largeur = 700, hauteur = estMobile ? 280 : 380;
+    const largeur = estMobile ? 420 : 700, hauteur = estMobile ? 300 : 380;
     const marge = { haut: 25, droite: estMobile ? 20 : 50, bas: 40, gauche: 48 };
 
     const svg = d3.select(conteneur).append('svg')
@@ -90,16 +90,27 @@ async function dessinerFilmsAttaques() {
       .attr('x', x1975 + 5)
       .attr('y', marge.haut + 12)
       .attr('fill', '#F2F7FA')
-      .attr('font-size', '12px')
-      .text('1975');
+      .attr('font-size', '13px')
+      .attr('font-weight', '600')
+      .text(estMobile ? '1975' : '1975 — Les Dents de la mer');
+
+    // Étiquettes directes : la couleur n'est jamais le seul repère (accessibilité)
+    const premierAtt = pointsAttaques[0];
+    const premier = donnees[0];
+    if (!estMobile) {
+      svg.append('text').attr('x', x(premierAtt.annee) - 10).attr('y', yAttaques(premierAtt.attaques) + 5)
+        .attr('text-anchor', 'end').style('fill', '#7BBDE8').attr('font-size', '13px').attr('font-weight', '600').text('Attaques réelles');
+      svg.append('text').attr('x', x(premier.annee) + 8).attr('y', yFilms(premier.films) - 12)
+        .attr('text-anchor', 'start').style('fill', '#FF8A8A').attr('font-size', '13px').attr('font-weight', '600').text('Films de requins');
+    }
 
     if (!estMobile || serieMobile === 'attaques') {
       svg.append('path')
         .datum(pointsAttaques)
         .attr('fill', 'none')
         .attr('stroke', '#7BBDE8')
-        .attr('stroke-width', 2.5)
-        .attr('d', d3.line().x(d => x(d.annee)).y(d => yAttaques(d.attaques)));
+        .attr('stroke-width', 2.2)
+        .attr('d', d3.line().curve(d3.curveMonotoneX).x(d => x(d.annee)).y(d => yAttaques(d.attaques)));
     }
 
     if (!estMobile || serieMobile === 'films') {
@@ -107,8 +118,8 @@ async function dessinerFilmsAttaques() {
         .datum(donnees)
         .attr('fill', 'none')
         .attr('stroke', '#950E0E')
-        .attr('stroke-width', 2.5)
-        .attr('d', d3.line().x(d => x(d.annee)).y(d => yFilms(d.films)));
+        .attr('stroke-width', 2.2)
+        .attr('d', d3.line().curve(d3.curveMonotoneX).x(d => x(d.annee)).y(d => yFilms(d.films)));
     }
 
     const ligneGuide = svg.append('line')
