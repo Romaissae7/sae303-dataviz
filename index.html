@@ -85,10 +85,11 @@
     <div class="grille-2">
       <section class="carte-bloc" aria-labelledby="titre-tailles">
         <h2 id="titre-tailles">Comparateur de taille</h2>
-        <p>Un géant bien plus imposant qu’on ne l’imagine. Touche une silhouette pour voir sa taille.</p>
+        <p>Un géant bien plus imposant qu’on ne l’imagine. Fais glisser le curseur : à chaque taille, la silhouette correspondante s’allume.</p>
         <div id="tailles"></div>
-        <label for="curseur-megalodon">Taille estimée du mégalodon : <output id="valeur-megalodon"></output></label>
-        <input type="range" id="curseur-megalodon" min="10" max="20" step="0.5" value="17.5">
+        <label for="curseur-megalodon">Fais glisser pour comparer : <output id="valeur-megalodon"></output></label>
+        <input type="range" id="curseur-megalodon" min="0" max="20" step="0.5" value="17.5" aria-describedby="tailles-detail">
+        <div id="tailles-reperes" class="reperes"></div>
         <div id="tailles-detail" aria-live="polite">Clique sur une silhouette pour lire son détail.</div>
       </section>
 
