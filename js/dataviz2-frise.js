@@ -11,7 +11,8 @@ async function dessinerFrise() {
     const li = document.createElement('li');
     const bouton = document.createElement('button');
     bouton.setAttribute('aria-pressed', 'false');
-    bouton.innerHTML = `<span class="date">${evt.date}</span><span class="titre">${evt.titre}</span>`;
+    bouton.innerHTML = `<span class="date">${evt.date}</span><span class="point" aria-hidden="true"></span><span class="titre">${evt.titre}</span>`;
+    li.classList.add(evt.type || 'science');
 
     // Au clic : on met le bouton en évidence et on affiche le texte
     bouton.addEventListener('click', () => {
