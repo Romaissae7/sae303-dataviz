@@ -46,5 +46,37 @@
     "annee": "2024",
     "licence": "Licences libres ISC / BSD-2-Clause / ODbL & CC BY 3.0",
     "lien": "https://d3js.org/"
+  },
+  {
+    "categorie": "Images",
+    "titre": "Photo de fond marin (fond-mer.webp)",
+    "auteur": "Image générée par IA (Gemini, Google)",
+    "annee": "2026",
+    "licence": "Image générée par intelligence artificielle, usage pédagogique",
+    "lien": "https://gemini.google.com/"
+  },
+  {
+    "categorie": "Images",
+    "titre": "Photo du requin géant (hero-requin.webp)",
+    "auteur": "Image générée par IA (Gemini, Google)",
+    "annee": "2026",
+    "licence": "Image générée par intelligence artificielle, usage pédagogique",
+    "lien": "https://gemini.google.com/"
+  },
+  {
+    "categorie": "Polices",
+    "titre": "Krona One",
+    "auteur": "Yvonne Schüttler",
+    "annee": "2012",
+    "licence": "SIL Open Font License 1.1, hébergée sur le site",
+    "lien": "https://fonts.google.com/specimen/Krona+One"
+  },
+  {
+    "categorie": "Polices",
+    "titre": "Inter",
+    "auteur": "The Inter Project Authors",
+    "annee": "2016",
+    "licence": "SIL Open Font License 1.1, hébergée sur le site",
+    "lien": "https://github.com/rsms/inter"
   }
 ]
