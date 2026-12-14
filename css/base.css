@@ -230,3 +230,40 @@ footer.pied { padding: 2rem 4%; text-align: center; font-size: 0.85rem; color: v
   .btn-primary { transition: none; }
   .menu-bouton .barre { transition: none; }
 }
+
+/* ===== 10. Page Mentions légales ===== */
+.page-mentions header {
+  padding: 1.5rem 4% 1rem;
+  background: rgba(0, 45, 86, 0.92);
+  border-bottom: 1px solid rgba(123, 189, 232, 0.25);
+}
+.page-mentions header nav { margin-bottom: 1rem; }
+.page-mentions header nav a { color: var(--bleu-clair); font-size: 0.95rem; }
+.page-mentions h1 {
+  font-family: var(--police-titre); font-size: clamp(1.4rem, 4vw, 2.2rem);
+  line-height: 1.25; margin: 0; color: var(--texte);
+}
+.page-mentions main {
+  max-width: 860px; margin: 2rem auto; padding: 0 4%;
+  display: grid; gap: 1.5rem;
+}
+.page-mentions main section {
+  padding: 1.5rem 1.75rem;
+  background: rgba(0, 45, 86, 0.82);
+  border: 1px solid rgba(123, 189, 232, 0.3);
+  border-radius: 16px;
+}
+.page-mentions h2 {
+  font-family: var(--police-titre); font-size: 1.1rem; margin: 0 0 0.9rem;
+  color: var(--bleu-clair);
+}
+.page-mentions p, .page-mentions li { line-height: 1.65; color: var(--texte); }
+.page-mentions ul { padding-left: 1.2rem; margin: 0.75rem 0 0; }
+.page-mentions li { margin-bottom: 0.7rem; overflow-wrap: anywhere; }
+.page-mentions a { color: var(--bleu-clair); }
+.page-mentions a:hover { color: #fff; }
+.page-mentions #credits-liste { list-style: none; padding: 0; }
+.page-mentions #credits-liste li {
+  padding: 0.8rem 1rem; background: rgba(0, 26, 51, 0.5);
+  border-left: 3px solid var(--bleu-clair); border-radius: 8px;
+}
