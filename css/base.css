@@ -1,198 +1,212 @@
-/* ===== 1. Variables ===== */
+/* ===== 1. Polices (hébergées sur le site : aucun appel à Google) ===== */
+@font-face { font-family: "Krona One"; src: url("../assets/fonts/krona-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* ===== 2. Variables ===== */
 :root {
   --bleu-clair: #7BBDE8;
+  --bleu-moyen: #4E8EA2;
   --bleu-nuit: #033144;
   --bleu-abysse: #002D56;
   --rouge: #950E0E;
   --texte: #F2F7FA;
   --bordure: #1F5A80;
-  --rayon: 12px;
+  --rayon: 14px;
   --espace: 1.5rem;
+  --police-titre: "Krona One", "Arial Black", system-ui, sans-serif;
+  --police-texte: "Inter", system-ui, -apple-system, sans-serif;
   color-scheme: dark;
 }
 
-/* ===== 2. Base ===== */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+/* ===== 3. Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   min-height: 100dvh;
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.5;
+  font-family: var(--police-texte);
+  line-height: 1.6;
   color: var(--texte);
   background: var(--bleu-nuit);
 }
 
 /* Fond de mer fixe (photo) + voile qui s'assombrit au scroll
-   (variable --profondeur, de 0 à 1, mise à jour par js/fond.js) */
-body::before,
-body::after {
+   (variable --profondeur de 0 à 1, mise à jour par js/fond.js) */
+body::before, body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-
-body::before {
-  background: url("../assets/images/fond-mer.webp") center / cover no-repeat;
-}
-
+body::before { background: url("../assets/images/fond-mer.webp") center / cover no-repeat; }
 body::after {
-  background: linear-gradient(180deg, rgba(3, 49, 68, 0.35), rgba(0, 26, 51, 0.75));
-  opacity: calc(0.45 + var(--profondeur, 0) * 0.55);
+  background: linear-gradient(180deg, rgba(3, 49, 68, 0.35), rgba(0, 26, 51, 0.8));
+  opacity: calc(0.5 + var(--profondeur, 0) * 0.5);
 }
 
-img, svg {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
+img, svg { display: block; max-width: 100%; height: auto; }
 
-h2 {
-  margin-top: 0;
-  line-height: 1.2;
-}
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 0; }
+a { color: var(--bleu-clair); }
+:focus-visible { outline: 3px solid var(--texte); outline-offset: 2px; }
 
-a {
-  color: var(--bleu-clair);
+/* Lien d'évitement (accessibilité clavier) */
+.evitement {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  padding: 0.5rem 1rem; background: var(--texte); color: var(--bleu-nuit); border-radius: 8px;
 }
+.evitement:focus { top: 1rem; }
 
-:focus-visible {
-  outline: 3px solid var(--texte);
-  outline-offset: 2px;
-}
-
-/* ===== 3. En-tête ===== */
+/* ===== 4. En-tête ===== */
 .menu {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 4%;
+  position: sticky; top: 0; z-index: 50;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 4%;
   background: rgba(0, 45, 86, 0.92);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(123, 189, 232, 0.2);
+  border-bottom: 1px solid rgba(123, 189, 232, 0.25);
 }
+.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--texte); text-decoration: none; }
+.brand-icon { width: 38px; height: 38px; }
+.brand strong { font-family: var(--police-titre); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.menu nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.menu nav a { color: var(--texte); font-size: 0.95rem; }
+.menu nav a:hover { color: var(--bleu-clair); }
 
-.menu nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-/* Hero en deux colonnes : texte à gauche, photo du requin à droite */
+/* ===== 5. Hero plein écran ===== */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 2rem;
-  padding: 5rem 4%;
-  background: radial-gradient(circle at 75% 40%, rgba(26, 127, 158, 0.55), rgba(3, 49, 68, 0.75) 65%);
-  border-bottom: 1px solid rgba(123, 189, 232, 0.18);
+  position: relative;
+  display: flex; align-items: center;
+  min-height: min(78vh, 620px);
+  padding: 4rem 4%;
+  background: linear-gradient(90deg, rgba(0, 26, 51, 0.85) 0%, rgba(0, 26, 51, 0.35) 55%, rgba(0, 26, 51, 0) 100%),
+              url("../assets/images/hero-requin.webp") center / cover no-repeat;
+  border-bottom: 1px solid rgba(123, 189, 232, 0.25);
 }
-
-.hero-visuel img {
-  border-radius: var(--rayon);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+.hero-content { max-width: 46rem; }
+.badge {
+  display: inline-block; margin-bottom: 1rem; padding: 0.3rem 0.8rem;
+  border: 1px solid var(--bleu-clair); border-radius: 999px;
+  color: var(--bleu-clair); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
 }
-
 .hero h1 {
-  max-width: 22ch;
-  margin: 0;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  line-height: 1.1;
+  margin: 0 0 1rem;
+  font-family: var(--police-titre);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4.6vw, 3.4rem);
+  line-height: 1.25;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
 }
+.hero p { max-width: 34rem; margin: 0 0 1.75rem; font-size: 1.1rem; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6); }
+.btn-primary {
+  display: inline-block; padding: 0.8rem 1.6rem;
+  border-radius: 999px; background: var(--bleu-clair); color: var(--bleu-abysse);
+  font-weight: 700; text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.btn-primary:hover { background: var(--texte); transform: translateY(-2px); }
 
-/* ===== 4. Mise en page ===== */
-main, .page-mentions {
-  max-width: 1280px;
-  margin: auto;
-  padding: var(--espace);
-}
+/* ===== 6. Mise en page ===== */
+main, .page-mentions { max-width: 1280px; margin: auto; padding: var(--espace); }
 
 .partie {
-  margin: 3rem 0 var(--espace);
+  margin: 4rem 0 var(--espace);
   color: var(--bleu-clair);
+  font-family: var(--police-titre);
+  font-weight: 400;
+  font-size: clamp(1.1rem, 2.6vw, 1.9rem);
+  letter-spacing: 0.12em;
   text-align: center;
   text-transform: uppercase;
   scroll-margin-top: 5rem;
 }
 
-/* Deux colonnes sur ordinateur */
-.grille {
+.grille, .grille-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--espace);
   align-items: start;
 }
+.grille-2 > .carte-bloc { margin-bottom: 0; min-width: 0; }
 
 .carte-bloc {
   margin-bottom: var(--espace);
   padding: var(--espace);
   border: 1px solid var(--bordure);
   border-radius: var(--rayon);
-  background: rgba(0, 45, 86, 0.85);
+  background: rgba(0, 45, 86, 0.86);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
-
-/* ===== 5. Face-à-face et conclusion ===== */
-.duel {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--espace);
-}
-
-.duel > div {
-  padding: 1rem;
-  border: 1px solid var(--bordure);
-  border-radius: var(--rayon);
-}
-
-.duel .choc {
-  border-color: var(--rouge);
-}
-
-.chiffre {
-  margin: 0;
-  font-size: 2.5rem;
-  font-weight: 700;
-}
-
-.source {
+.carte-bloc h2 {
+  font-family: var(--police-titre);
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--bleu-clair);
-  font-size: 0.85rem;
 }
+.carte-bloc h3 { font-size: 1rem; }
 
-.conclusion {
-  border-color: var(--rouge);
-  text-align: center;
+/* Cartes "cinéma" : liseré rouge à gauche, comme la maquette */
+.carte-cinema { border-left: 6px solid var(--rouge); }
+
+/* ===== 7. Dent de mégalodon (intro) ===== */
+.intro-dent { text-align: center; padding-block: 3rem; }
+.intro-dent h2 { font-size: clamp(1.1rem, 3vw, 1.8rem); }
+.intro-dent .texte { max-width: 44rem; margin: 0 auto 1.5rem; }
+.dent-scene {
+  position: relative; width: min(340px, 100%); height: 300px; margin: 0 auto;
+  border: 1px solid var(--bordure); border-radius: var(--rayon);
+  background: radial-gradient(circle at 50% 40%, rgba(123, 189, 232, 0.28), rgba(0, 26, 51, 0.7));
+  perspective: 700px; cursor: grab; touch-action: pan-y;
 }
+.dent-scene:active { cursor: grabbing; }
+#dent-3d { width: 100%; height: 100%; transform-style: preserve-3d; }
+.dent-aide { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--bleu-clair); }
 
-/* ===== 6. Tablette et mobile ===== */
+/* ===== 8. Face-à-face et conclusion ===== */
+.duel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace); }
+.duel > div { padding: 1.25rem; border: 1px solid var(--bordure); border-radius: var(--rayon); background: rgba(3, 49, 68, 0.55); }
+.duel .choc { border-color: var(--rouge); background: rgba(80, 8, 8, 0.35); }
+.duel h3 { margin: 0 0 0.5rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.chiffre { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; }
+.choc .chiffre { display: inline-block; padding: 0.1em 0.5em; border-radius: 8px; background: var(--rouge); }
+.humains { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
+.humain { width: 26px; height: 48px; }
+.humain.leger { opacity: 0.3; }
+.source { color: var(--bleu-clair); font-size: 0.85rem; }
+
+.conclusion { border-color: var(--rouge); text-align: center; }
+.conclusion h2 { color: var(--texte); font-size: clamp(1.1rem, 3vw, 1.7rem); }
+
+footer.pied { padding: 2rem 4%; text-align: center; font-size: 0.85rem; color: var(--bleu-clair); }
+
+/* ===== 9. Tablette et mobile ===== */
 @media (max-width: 900px) {
-  .grille, .duel {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
+  .grille, .grille-2, .duel { grid-template-columns: minmax(0, 1fr); }
+  .grille-2 > .carte-bloc { margin-bottom: var(--espace); }
   .hero {
-    grid-template-columns: minmax(0, 1fr);
-    padding-block: 3rem;
+    min-height: 460px; padding-block: 3rem;
+    background: linear-gradient(180deg, rgba(0, 26, 51, 0.7) 0%, rgba(0, 26, 51, 0.35) 100%),
+                url("../assets/images/hero-requin.webp") 70% center / cover no-repeat;
   }
+}
+@media (max-width: 600px) {
+  .menu nav { gap: 0.25rem 1rem; }
+  .menu nav a { font-size: 0.85rem; }
+  .partie { margin-top: 3rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
+  .btn-primary { transition: none; }
 }
