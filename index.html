@@ -3,58 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Du géant préhistorique au monstre de cinéma – The Meg Girls</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/dataviz.css">
-  <link rel="stylesheet" href="css/cinema.css">
-  <title>SAÉ 3.03 – DataViz</title>
+  <script type="importmap">{"imports":{"leaflet":"https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet-src.esm.js"}}</script>
 </head>
 <body>
-  <h1>SAÉ 3.03 – Projet DataViz</h1>
-  <p>Site en construction.</p>
-
-  <section id="partie2" aria-labelledby="titre-partie2">
-  <h2 id="titre-partie2">Partie 2 — Le monstre de cinéma</h2>
-  <p class="intro">Avant 1970, notre liste ne compte que <span id="n-avant"></span> films de requins. Avec <em>Les Dents de la mer</em> (1975), le requin devient une star de l'horreur. Le genre prend de l'ampleur dans les années 2000 (<span id="n-2000"></span> films), explose dans les années 2010 (<span id="n-2010"></span> films), et la décennie 2020, pas encore terminée, en compte déjà <span id="n-2020"></span>.</p>
-
-  <article class="carte" id="dataviz2">
-    <h3>Du premier requin au monstre de cinéma</h3>
-    <p>Clique sur un événement pour en savoir plus.</p>
-    <ol id="frise"></ol>
-    <div id="frise-detail" aria-live="polite"></div>
-  </article>
-
-  <div class="grille-2">
-    <article class="carte" id="dataviz4">
-      <h3>Depuis Jaws, le requin est devenu un genre</h3>
-      <p>Sources : IMDb et Rasia (2026), <em>Journal of Geek Studies</em>.</p>
-      <div id="histogramme"></div>
-      <p class="legende">En rouge: la décennie des <em>Dents de la mer</em> (1975). Clique sur une barre pour voir la liste des films.</p>
-      <details>
-        <summary>Voir les données sous forme de tableau</summary>
-        <table id="tableau-films">
-          <caption>Nombre de films de requins par décennie</caption>
-          <thead><tr><th scope="col">Décennie</th><th scope="col">Nombre de films</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </details>
-      <h4 id="titre-liste"></h4>
-      <ul id="liste-films"></ul>
-      <p>La liste compte <span id="total-films"></span> films (1950-2025). Elle n'est sans doute pas exhaustive.</p>
-    </article>
-
-    <article class="carte" id="dataviz7">
-      <h3>Le requin du cinéma est-il réaliste ?</h3>
-      <p>Choisis un film pour comparer la taille du requin à l'écran et dans la réalité.</p>
-      <div id="mythe-boutons"></div>
-      <div id="mythe-graphique"></div>
-      <p id="mythe-ratio" aria-live="polite"></p>
-      <p id="mythe-source"></p>
-    </article>
-  </div>
+<header class="menu">
+  <strong>The Meg Girls</strong>
+  <nav aria-label="Navigation principale"><a href="#partie1">Le mégalodon</a><a href="#partie2">Au cinéma</a><a href="#partie3">La réalité des chiffres</a><a href="mentions-legales.html">Mentions légales</a></nav>
+</header>
+<div class="hero">
+  <h1>Du géant préhistorique au monstre de cinéma</h1>
+  <p>De l’océan réel aux écrans : ce que disent les données sur les requins.</p>
+</div>
+<main>
+<h2 class="partie" id="partie1">1 — Le géant préhistorique</h2>
+<section class="carte-bloc">
+  <h2>Comparateur de taille</h2>
+  <div id="tailles"></div>
+  <label for="curseur-megalodon">Taille estimée du mégalodon : <output id="valeur-megalodon"></output></label>
+  <input type="range" id="curseur-megalodon" step="0.5">
+  <div id="tailles-detail" aria-live="polite"></div>
+</section>
+<section class="carte-bloc">
+  <h2>Carte des fossiles</h2>
+  <label for="curseur-age">Remonter le temps : <output id="valeur-age"></output></label>
+  <input type="range" id="curseur-age" min="0" max="28" step="0.5" value="10">
+  <p id="carte-compteur" aria-live="polite"></p>
+  <div id="map"></div>
+  <details><summary>Voir la liste par ère</summary><div id="liste-ere"></div></details>
+</section>
+<h2 class="partie" id="partie2">2 — Le monstre de cinéma</h2>
+<section class="carte-bloc" id="dataviz4">
+  <h2>Depuis Jaws, le requin est devenu un genre</h2>
+  <p>Avant 1975, le requin n'était pas un héros de cinéma. Avec Les Dents de la mer, il devient une star de l'horreur, et plus d'une dizaine de films de requins sortent dans les années 2010. Pourtant, le requin du film mesure 25 pieds, soit 7,6 m, plus que n'importe quel grand blanc connu. Peter Benchley, l'auteur du roman, a lui-même regretté plus tard cette image du requin.</p>
+  <h3>Nombre de films de requins par décennie (liste IMDb).</h3>
+  <div id="histogramme"></div>
+  <details>
+    <summary>Voir les données sous forme de tableau</summary>
+    <table id="tableau-films">
+      <caption>Nombre de films de requins par décennie</caption>
+       <thead><tr><th scope="col">Décennie</th><th scope="col">Nombre de films</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</details>
+  <h3 id="titre-liste"></h3>
+  <ul id="liste-films"></ul>
+  <p>Presque aucun film avant 1975. Puis Jaws lance le genre, et les années 2010 en comptent énormément.</p>
 </section>
 
+<section class="carte-bloc" id="dataviz2">
+  <h2>Du premier requin au monstre de cinéma</h2>
+  <p>Clique sur un événement pour en savoir plus.</p>
+  <ol id="frise"></ol>
+  <div id="frise-detail" aria-live="polite"></div>
+</section>
+
+<section class="carte-bloc" id="dataviz7">
+  <h2>Le requin du cinéma est-il réaliste ?</h2>
+  <p>Choisis un film pour comparer la taille du requin à l'écran et dans la réalité.</p>
+  <div id="mythe-boutons"></div>
+  <div id="mythe-graphique"></div>
+  <p id="mythe-ratio" aria-live="polite"></p>
+  <p id="mythe-source"></p>
+</section>
+
+<h2 class="partie" id="partie3">3 — La réalité des chiffres</h2>
+<section class="carte-bloc">
+  <h2>La peur suit-elle les films ou la réalité ?</h2>
+  <p>Bleu : attaques (ISAF). Rouge : films de requins.</p>
+  <div id="films-attaques-mobile"></div>
+  <div id="films-attaques"></div>
+  <p id="films-attaques-info" aria-live="polite">Survole ou touche le graphique pour lire une année.</p>
+</section>
+<section class="carte-bloc" id="choc-chiffres">
+  <h2>Le face-à-face des chiffres</h2>
+  <div class="duel">
+    <div><p class="chiffre">5 à 10</p><p>décès humains par an</p><p class="source">Source : ISAF (Florida Museum)</p></div>
+    <div class="choc"><p class="chiffre">~<span id="compteur-requins">0</span></p><p>requins tués par an (63 à 273 millions)</p>
+      <canvas id="canvas-ailerons" role="img" aria-label="Masse d’ailerons figurant les requins tués"></canvas><p class="source">Source : Worm et al., 2013</p></div>
+  </div>
+</section>
+<section class="carte-bloc">
+  <h2>Déclin des requins océaniques : −71 %</h2>
+  <p>Indice d’abondance des requins et raies océaniques, base 100 en 1970.</p>
+  <div id="declin-ailerons"></div>
+  <div id="declin-graphique"></div>
+  <p class="source">Source : Pacoureau et al., Nature, 2021</p>
+</section>
+<section class="carte-bloc conclusion">
+  <h2>Le vrai super-prédateur, c’est l’Homme</h2>
+  <p><a href="mentions-legales.html">Mentions légales, sources et crédits</a></p>
+</section>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="js/dataviz1-tailles.js"></script>
+<script type="module" src="js/dataviz3-fossiles.js"></script>
 <script src="js/dataviz4-films.js"></script>
 <script src="js/dataviz2-frise.js"></script>
 <script src="js/dataviz7-mythe-realite.js"></script>
+<script src="js/dataviz5-attaques.js"></script>
+<script src="js/dataviz6-declin.js"></script>
 </body>
 </html>
