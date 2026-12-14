@@ -80,6 +80,9 @@ a { color: var(--bleu-clair); }
 .menu nav a { color: var(--texte); font-size: 0.95rem; }
 .menu nav a:hover { color: var(--bleu-clair); }
 
+/* Bouton burger : caché sur grand écran */
+.menu-bouton { display: none; }
+
 /* ===== 5. Hero plein écran ===== */
 .hero {
   position: relative;
@@ -200,6 +203,22 @@ footer.pied { padding: 2rem 4%; text-align: center; font-size: 0.85rem; color: v
                 url("../assets/images/hero-requin.webp") 70% center / cover no-repeat;
   }
 }
+@media (max-width: 760px) {
+  .menu.menu-js { flex-wrap: wrap; }
+  .menu.menu-js .menu-bouton {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 44px; height: 44px; padding: 0 10px;
+    background: transparent; border: 1px solid rgba(123, 189, 232, 0.5); border-radius: 10px;
+    cursor: pointer;
+  }
+  .menu-bouton .barre { display: block; width: 22px; height: 2px; background: var(--texte); border-radius: 2px; transition: transform .2s, opacity .2s; }
+  .menu.ouvert .barre:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu.ouvert .barre:nth-child(2) { opacity: 0; }
+  .menu.ouvert .barre:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu.menu-js nav { display: none; flex-direction: column; width: 100%; gap: 0; }
+  .menu.menu-js.ouvert nav { display: flex; }
+  .menu.menu-js nav a { padding: 0.85rem 0.25rem; font-size: 1rem; border-top: 1px solid rgba(123, 189, 232, 0.2); }
+}
 @media (max-width: 600px) {
   .menu nav { gap: 0.25rem 1rem; }
   .menu nav a { font-size: 0.85rem; }
@@ -209,4 +228,5 @@ footer.pied { padding: 2rem 4%; text-align: center; font-size: 0.85rem; color: v
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn-primary { transition: none; }
+  .menu-bouton .barre { transition: none; }
 }
