@@ -62,6 +62,14 @@
     <section class="carte-bloc intro-dent" id="dent" aria-labelledby="dent-title">
       <h2 id="dent-title">Une vraie dent de mégalodon</h2>
       <p class="texte">Le requin est l’une des créatures les plus redoutées de la planète. Mais cette peur repose-t-elle sur des faits scientifiques ou sur une construction médiatique ? Pour commencer, observez une dent de mégalodon (<em>Otodus megalodon</em>), disparu il y a environ 3,6 millions d’années, et faites-la tourner.</p>
+      <!-- Vidéo de la dent : si assets/video/dent-megalodon.mp4 existe, elle remplace la dent dessinée -->
+      <figure class="dent-video-bloc" id="dent-video-bloc" hidden>
+        <video id="dent-video" controls muted loop playsinline preload="metadata" aria-label="Vidéo d'une dent fossile de mégalodon que l'on fait tourner">
+          <source src="assets/video/dent-megalodon.mp4" type="video/mp4">
+          Votre navigateur ne peut pas lire cette vidéo.
+        </video>
+        <figcaption id="dent-video-credit" class="source">Vidéo : dent fossile de mégalodon. Crédit à compléter dans les mentions légales.</figcaption>
+      </figure>
       <div class="dent-scene" tabindex="0" role="img" aria-label="Dent fossile de mégalodon en rotation. Glissez ou utilisez les flèches gauche et droite pour la faire tourner.">
         <div id="dent-3d"><svg class="couche" style="transform:translateZ(-14px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(-10px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(-6px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(-2px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(2px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(6px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(10px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(14px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg></div>
       </div>
