@@ -3,115 +3,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Du géant préhistorique au monstre de cinéma – The Meg Girls</title>
+  <meta name="description" content="Datavisualisation : du mégalodon préhistorique aux requins de cinéma, ce que disent vraiment les données.">
+  <link rel="preload" href="assets/fonts/krona-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/dataviz.css">
-  <style>
-  /* Style de la page Mentions légales */
-.page-mentions header {
-  padding: 1.5rem 4% 1rem;
-  background: rgba(0, 45, 86, 0.92);
-  border-bottom: 1px solid rgba(123, 189, 232, 0.25);
-}
-.page-mentions header nav { margin-bottom: 1rem; }
-.page-mentions header nav a { color: var(--bleu-clair,#7BBDE8); font-size: 0.95rem; }
-.page-mentions h1 {
-  font-family: var(--police-titre,'Krona One',sans-serif); font-size: clamp(1.4rem, 4vw, 2.2rem);
-  line-height: 1.25; margin: 0; color: var(--texte,#F2F7FA);
-}
-.page-mentions main {
-  max-width: 860px; margin: 2rem auto; padding: 0 4%;
-  display: grid; gap: 1.5rem;
-}
-.page-mentions main section {
-  padding: 1.5rem 1.75rem;
-  background: rgba(0, 45, 86, 0.82);
-  border: 1px solid rgba(123, 189, 232, 0.3);
-  border-radius: 16px;
-}
-.page-mentions h2 {
-  font-family: var(--police-titre,'Krona One',sans-serif); font-size: 1.1rem; margin: 0 0 0.9rem;
-  color: var(--bleu-clair,#7BBDE8);
-}
-.page-mentions p, .page-mentions li { line-height: 1.65; color: var(--texte,#F2F7FA); }
-.page-mentions ul { padding-left: 1.2rem; margin: 0.75rem 0 0; }
-.page-mentions li { margin-bottom: 0.7rem; overflow-wrap: anywhere; }
-.page-mentions a { color: var(--bleu-clair,#7BBDE8); }
-.page-mentions a:hover { color: #fff; }
-.page-mentions #credits-liste { list-style: none; padding: 0; }
-.page-mentions #credits-liste li {
-  padding: 0.8rem 1rem; background: rgba(0, 26, 51, 0.5);
-  border-left: 3px solid var(--bleu-clair,#7BBDE8); border-radius: 8px;
-}
-  </style>
-  <title>Mentions légales et crédits — The Meg Girls (SAÉ 3.03)</title>
+  <script type="importmap">{"imports":{"leaflet":"https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet-src.esm.js"}}</script>
 </head>
-<body class="page-mentions">
-  <header>
-    <nav aria-label="Retour au site">
-      <a href="index.html">← Retour au projet « Du géant préhistorique au monstre de cinéma »</a>
+<body>
+  <!-- Formes SVG réutilisées (dent et silhouette humaine) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="email" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FBF6E9"/><stop offset="0.6" stop-color="#E3D6B4"/><stop offset="1" stop-color="#B9A57A"/>
+      </linearGradient>
+      <g id="forme-dent">
+        <path d="M28,22 C60,-2 140,-2 172,22 C178,62 166,92 150,114 L110,252 Q100,266 90,252 L50,114 C34,92 22,62 28,22 Z" fill="url(#email)" stroke="#6E5B35" stroke-width="3"/>
+        <path d="M70,30 C70,80 80,140 100,236" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g id="icone-humain" fill="#F2F7FA">
+        <circle cx="13" cy="7" r="6"/>
+        <rect x="3" y="16" width="20" height="18" rx="9"/>
+        <rect x="6" y="30" width="6" height="17" rx="3"/><rect x="14" y="30" width="6" height="17" rx="3"/>
+      </g>
+    </defs>
+  </svg>
+
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="menu">
+    <a class="brand" href="#accueil" aria-label="The Meg Girls, retour en haut">
+      <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 42 C10 20 22 8 34 4 C32 14 34 22 42 30 C36 28 32 30 30 34 C28 30 24 28 18 30 C20 34 16 40 6 42 Z" fill="#F2F7FA"/>
+      </svg>
+      <strong>The Meg Girls</strong>
+    </a>
+    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-nav" aria-label="Ouvrir le menu">
+      <span class="barre" aria-hidden="true"></span><span class="barre" aria-hidden="true"></span><span class="barre" aria-hidden="true"></span>
+    </button>
+    <nav id="menu-nav" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#partie1">Le mégalodon</a>
+      <a href="#partie2">Au cinéma</a>
+      <a href="#partie3">La réalité des chiffres</a>
+      <a href="mentions-legales.html">Mentions légales</a>
     </nav>
-    <h1>Mentions légales, sources et crédits</h1>
   </header>
 
-  <main>
-    <section>
-      <h2>1. Éditrices du site</h2>
-      <p>
-        Ce site web de datavisualisation a été conçu et réalisé dans le cadre de la <strong>SAÉ 3.03</strong>
-        (BUT Métiers du Multimédia et de l’Internet) par le groupe <strong>The Meg Girls</strong> :
-      </p>
-      <ul>
-        <li><strong>Romaissae</strong> — Partie 1 : Le géant préhistorique</li>
-        <li><strong>Yamina</strong> — Partie 2 : Le monstre de cinéma</li>
-        <li><strong>Carine</strong> — Partie 3 : La réalité des chiffres et mentions légales</li>
-      </ul>
-      <p>Responsable de la publication (cadre pédagogique) : équipe étudiante The Meg Girls.</p>
+  <section class="hero" id="accueil" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <span class="badge">SAÉ 3.03 • Data Visualisation</span>
+      <h1 id="hero-title">Du géant préhistorique au monstre de cinéma</h1>
+      <p>De l’océan réel aux écrans : ce que disent les données sur les requins.</p>
+      <a class="btn-primary" href="#dent">Commencer la plongée</a>
+    </div>
+  </section>
+
+  <main id="contenu">
+    <!-- Intro : la dent -->
+    <section class="carte-bloc intro-dent" id="dent" aria-labelledby="dent-title">
+      <h2 id="dent-title">Une vraie dent de mégalodon</h2>
+      <p class="texte">Le requin est l’une des créatures les plus redoutées de la planète. Mais cette peur repose-t-elle sur des faits scientifiques ou sur une construction médiatique ? Pour commencer, observez une dent de mégalodon (<em>Otodus megalodon</em>), disparu il y a environ 3,6 millions d’années, et faites-la tourner.</p>
+      <!-- Modèle 3D (Smithsonian, CC0) : si assets/dent-megalodon.glb existe, il remplace la dent dessinée -->
+      <div class="dent-3d-bloc" id="dent-3d-bloc" hidden>
+        <model-viewer id="dent-modele" alt="Dent fossile de mégalodon en 3D, que l'on peut faire tourner" camera-controls auto-rotate touch-action="pan-y" shadow-intensity="1" interaction-prompt="auto" loading="lazy"></model-viewer>
+        <p class="source">Modèle 3D : <em>Carcharocles megalodon</em> (USNM V10333), National Museum of Natural History, Smithsonian Institution, CC0.</p>
+      </div>
+      <!-- Vidéo de la dent : si assets/video/dent-megalodon.mp4 existe, elle remplace la dent dessinée -->
+      <figure class="dent-video-bloc" id="dent-video-bloc" hidden>
+        <video id="dent-video" controls muted loop playsinline preload="metadata" aria-label="Vidéo d'une dent fossile de mégalodon que l'on fait tourner">
+          <source src="assets/video/dent-megalodon.mp4" type="video/mp4">
+          Votre navigateur ne peut pas lire cette vidéo.
+        </video>
+        <figcaption id="dent-video-credit" class="source">Vidéo : dent fossile de mégalodon. Crédit à compléter dans les mentions légales.</figcaption>
+      </figure>
+      <div class="dent-scene" tabindex="0" role="img" aria-label="Dent fossile de mégalodon en rotation. Glissez ou utilisez les flèches gauche et droite pour la faire tourner.">
+        <div id="dent-3d"><svg class="couche" style="transform:translateZ(-14px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(-10px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(-6px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(-2px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(2px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(6px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(10px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg><svg class="couche" style="transform:translateZ(14px)" viewBox="0 0 200 270" aria-hidden="true"><use href="#forme-dent"/></svg></div>
+      </div>
+      <p class="dent-aide">Glisse avec la souris ou le doigt (ou flèches ← →) pour la faire tourner.</p>
     </section>
 
-    <section>
-      <h2>2. Hébergement</h2>
-      <p>
-        Le site est hébergé gratuitement par <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St,
-        San Francisco, CA 94107, États-Unis — <a href="https://pages.github.com/" target="_blank" rel="noopener">pages.github.com</a>).
-      </p>
+    <h2 class="partie" id="partie1">Le géant préhistorique</h2>
+    <div class="grille-2">
+      <section class="carte-bloc" aria-labelledby="titre-tailles">
+        <h2 id="titre-tailles">Comparateur de taille</h2>
+        <p>Un géant bien plus imposant qu’on ne l’imagine. Fais glisser le curseur : à chaque taille, la silhouette correspondante s’allume.</p>
+        <div id="tailles"></div>
+        <label for="curseur-megalodon">Fais glisser pour comparer : <output id="valeur-megalodon"></output></label>
+        <input type="range" id="curseur-megalodon" min="0" max="20" step="0.5" value="17.5" aria-describedby="tailles-detail">
+        <div id="tailles-reperes" class="reperes"></div>
+        <div id="tailles-detail" aria-live="polite">Clique sur une silhouette pour lire son détail.</div>
+      </section>
+
+      <section class="carte-bloc" id="dataviz2" aria-labelledby="titre-frise">
+        <h2 id="titre-frise">Frise chronologique</h2>
+        <p>Du premier requin au monstre de cinéma. Clique sur un événement pour en savoir plus.</p>
+        <ol id="frise"></ol>
+        <div id="frise-detail" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section class="carte-bloc" style="margin-top: var(--espace)" aria-labelledby="titre-carte">
+      <h2 id="titre-carte">Carte des fossiles</h2>
+      <p>À la trace du mégalodon à travers le monde (données Paleobiology Database).</p>
+      <label for="curseur-age">Remonter le temps : <output id="valeur-age"></output></label>
+      <input type="range" id="curseur-age" min="0" max="28" step="0.5" value="10">
+      <p id="carte-compteur" aria-live="polite"></p>
+      <div id="map"></div>
+      <details>
+        <summary>Voir la liste par ère</summary>
+        <div id="liste-ere"></div>
+      </details>
     </section>
 
-    <section>
-      <h2>3. Données personnelles et cookies</h2>
-      <p>
-        Ce site est un projet pédagogique statique : <strong>aucune donnée personnelle n’est collectée</strong>,
-        aucun formulaire n’est utilisé et aucun cookie publicitaire ou outil de mesure d’audience n’est déposé.
-      </p>
+    <h2 class="partie" id="partie2">Le monstre de cinéma</h2>
+    <div class="grille-2">
+      <section class="carte-bloc carte-cinema" id="dataviz4" aria-labelledby="titre-histo">
+        <h2 id="titre-histo">En 1975, tout bascule</h2>
+        <p>Avant <em>Les Dents de la mer</em>, le requin n’était pas un héros de cinéma : seulement <strong id="n-avant">0</strong> films avant 1970. Ensuite, le genre explose : <strong id="n-2000">0</strong> films dans les années 2000, <strong id="n-2010">0</strong> dans les années 2010, <strong id="n-2020">0</strong> depuis 2020 (<span id="total-films">0</span> films recensés).</p>
+        <h3>Nombre de films de requins par décennie</h3>
+        <div id="histogramme"></div>
+        <p class="legende">Clique sur une barre pour voir les films de la décennie. Source : liste IMDb.</p>
+        <details>
+          <summary>Voir les données sous forme de tableau</summary>
+          <table id="tableau-films">
+            <caption>Nombre de films de requins par décennie</caption>
+            <thead><tr><th scope="col">Décennie</th><th scope="col">Nombre de films</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </details>
+        <h3 id="titre-liste"></h3>
+        <ul id="liste-films"></ul>
+      </section>
+
+      <section class="carte-bloc carte-cinema" id="dataviz7" aria-labelledby="titre-mythe">
+        <h2 id="titre-mythe">Mythe vs réalité</h2>
+        <p>Choisis un film pour comparer la taille du requin à l’écran et dans la réalité.</p>
+        <div id="mythe-boutons"></div>
+        <div id="mythe-graphique"></div>
+        <p id="mythe-ratio" aria-live="polite"></p>
+        <p id="mythe-source" class="source"></p>
+      </section>
+    </div>
+
+    <h2 class="partie" id="partie3">La réalité des chiffres</h2>
+    <p style="text-align:center;font-size:1.1rem">Entre fiction et statistiques réelles, les chiffres rétablissent la vérité.</p>
+
+    <section class="carte-bloc" aria-labelledby="titre-peur">
+      <h2 id="titre-peur">La peur suit-elle les films ou la réalité ?</h2>
+      <p>Bleu : attaques réelles (ISAF). Rouge : films de requins. En 1975, <em>Les Dents de la mer</em> change tout.</p>
+      <div id="films-attaques-mobile"></div>
+      <div id="films-attaques"></div>
+      <p id="films-attaques-info" aria-live="polite">Survole ou touche le graphique pour lire une année.</p>
     </section>
 
-    <section>
-      <h2>4. Sources scientifiques, médias et licences</h2>
-      <p>
-        L’ensemble des données et outils utilisés respectent les licences libres ou le droit de courte citation pédagogique :
-      </p>
-      <ul id="credits-liste"></ul>
+    <section class="carte-bloc" id="choc-chiffres" aria-labelledby="titre-duel">
+      <h2 id="titre-duel">Le face-à-face des chiffres</h2>
+      <div class="duel">
+        <div>
+          <h3>Humains</h3>
+          <p class="chiffre">5 à 10</p>
+          <p>décès humains par an dans le monde</p>
+          <div class="humains" role="img" aria-label="Entre 5 et 10 silhouettes humaines"><svg class="humain" viewBox="0 0 26 48" aria-hidden="true"><use href="#icone-humain"/></svg><svg class="humain" viewBox="0 0 26 48" aria-hidden="true"><use href="#icone-humain"/></svg><svg class="humain" viewBox="0 0 26 48" aria-hidden="true"><use href="#icone-humain"/></svg><svg class="humain" viewBox="0 0 26 48" aria-hidden="true"><use href="#icone-humain"/></svg><svg class="humain" viewBox="0 0 26 48" aria-hidden="true"><use href="#icone-humain"/></svg><svg class="humain" viewBox="0 0 26 48" aria-hidden="true"><use href="#icone-humain"/></svg><svg class="humain" viewBox="0 0 26 48" aria-hidden="true"><use href="#icone-humain"/></svg><svg class="humain" viewBox="0 0 26 48" aria-hidden="true"><use href="#icone-humain"/></svg><svg class="humain leger" viewBox="0 0 26 48" aria-hidden="true"><use href="#icone-humain"/></svg><svg class="humain leger" viewBox="0 0 26 48" aria-hidden="true"><use href="#icone-humain"/></svg></div>
+          <p class="source">Source : ISAF (Florida Museum)</p>
+        </div>
+        <div class="choc">
+          <h3>Requins</h3>
+          <p class="chiffre">~<span id="compteur-requins">0</span></p>
+          <p>requins tués par an (63 à 273 millions)</p>
+          <canvas id="canvas-ailerons" role="img" aria-label="Masse d’ailerons figurant les requins tués"></canvas>
+          <p class="source">Source : Worm et al., 2013</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="carte-bloc" aria-labelledby="titre-declin">
+      <h2 id="titre-declin">Déclin des requins océaniques <span class="pastille">−71 %</span></h2>
+      <p>Indice d’abondance des requins et raies océaniques, base 100 en 1970.</p>
+      <div id="declin-ailerons"></div>
+      <div id="declin-graphique"></div>
+      <p class="source">Source : Pacoureau et al., Nature, 2021</p>
+    </section>
+
+    <section class="carte-bloc conclusion">
+      <h2>Le vrai super-prédateur, c’est l’Homme</h2>
+      <p><a class="btn-rouge" href="mentions-legales.html">Mentions légales, sources et crédits</a></p>
     </section>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script>
-    // Charge data/credits.json et affiche chaque source avec son auteur et sa licence
-    async function afficherCredits() {
-      try {
-        const credits = await d3.json('data/credits.json');
-        d3.select('#credits-liste')
-          .selectAll('li')
-          .data(credits)
-          .join('li')
-          .html(c =>
-            `<strong>${c.categorie} — ${c.titre}</strong> : ${c.auteur} (${c.annee}) — <em>${c.licence}</em> (<a href="${c.lien}" target="_blank" rel="noopener">consulter</a>)`
-          );
-      } catch (erreur) {
-        console.error('Erreur de chargement des crédits :', erreur);
-      }
-    }
+  <footer class="pied">SAÉ 3.03 – The Meg Girls – BUT MMI</footer>
 
-    afficherCredits();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/fond.js"></script>
+  <script src="js/dent.js"></script>
+  <script src="js/dataviz1-tailles.js"></script>
+  <script type="module" src="js/dataviz3-fossiles.js"></script>
+  <script src="js/dataviz4-films.js"></script>
+  <script src="js/dataviz2-frise.js"></script>
+  <script src="js/dataviz7-mythe-realite.js"></script>
+  <script src="js/dataviz5-attaques.js"></script>
+  <script src="js/dataviz6-declin.js"></script>
 </body>
 </html>
