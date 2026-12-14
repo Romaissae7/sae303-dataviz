@@ -17,7 +17,7 @@ async function dessinerFrise() {
     bouton.addEventListener('click', () => {
       frise.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
       bouton.setAttribute('aria-pressed', 'true');
-      detail.innerHTML = `<h3>${evt.titre} (${evt.date})</h3><p>${evt.texte}</p><p class="source">Source : ${evt.source}</p>`;
+      detail.innerHTML = `<h4>${evt.titre} (${evt.date})</h4><p>${evt.texte}</p><p class="source">Source : ${evt.source}</p>`;
     });
 
     li.appendChild(bouton);

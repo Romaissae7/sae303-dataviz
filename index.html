@@ -4,44 +4,52 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="css/dataviz.css">
+  <link rel="stylesheet" href="css/cinema.css">
   <title>SAÉ 3.03 – DataViz</title>
 </head>
 <body>
   <h1>SAÉ 3.03 – Projet DataViz</h1>
   <p>Site en construction.</p>
 
-  <section id="dataviz4">
-  <h2>Depuis Jaws, le requin est devenu un genre</h2>
-  <p>Avant 1975, le requin n'était pas un héros de cinéma. Avec Les Dents de la mer, il devient une star de l'horreur, et plus d'une dizaine de films de requins sortent dans les années 2010. Pourtant, le requin du film mesure 25 pieds, soit 7,6 m, plus que n'importe quel grand blanc connu. Peter Benchley, l'auteur du roman, a lui-même regretté plus tard cette image du requin.</p>
-  <h3>Nombre de films de requins par décennie (liste IMDb).</h3>
-  <div id="histogramme"></div>
-  <details>
-    <summary>Voir les données sous forme de tableau</summary>
-    <table id="tableau-films">
-      <caption>Nombre de films de requins par décennie</caption>
-       <thead><tr><th scope="col">Décennie</th><th scope="col">Nombre de films</th></tr></thead>
-    <tbody></tbody>
-  </table>
-</details>
-  <h3 id="titre-liste"></h3>
-  <ul id="liste-films"></ul>
-  <p>Presque aucun film avant 1975. Puis Jaws lance le genre, et les années 2010 en comptent énormément.</p>
-</section>
+  <section id="partie2" aria-labelledby="titre-partie2">
+  <h2 id="titre-partie2">Partie 2 — Le monstre de cinéma</h2>
+  <p class="intro">Avant 1970, notre liste ne compte que <span id="n-avant"></span> films de requins. Avec <em>Les Dents de la mer</em> (1975), le requin devient une star de l'horreur. Le genre prend de l'ampleur dans les années 2000 (<span id="n-2000"></span> films), explose dans les années 2010 (<span id="n-2010"></span> films), et la décennie 2020, pas encore terminée, en compte déjà <span id="n-2020"></span>.</p>
 
-<section id="dataviz2">
-  <h2>Du premier requin au monstre de cinéma</h2>
-  <p>Clique sur un événement pour en savoir plus.</p>
-  <ol id="frise"></ol>
-  <div id="frise-detail" aria-live="polite"></div>
-</section>
+  <article class="carte" id="dataviz2">
+    <h3>Du premier requin au monstre de cinéma</h3>
+    <p>Clique sur un événement pour en savoir plus.</p>
+    <ol id="frise"></ol>
+    <div id="frise-detail" aria-live="polite"></div>
+  </article>
 
-<section id="dataviz7">
-  <h2>Le requin du cinéma est-il réaliste ?</h2>
-  <p>Choisis un film pour comparer la taille du requin à l'écran et dans la réalité.</p>
-  <div id="mythe-boutons"></div>
-  <div id="mythe-graphique"></div>
-  <p id="mythe-ratio" aria-live="polite"></p>
-  <p id="mythe-source"></p>
+  <div class="grille-2">
+    <article class="carte" id="dataviz4">
+      <h3>Depuis Jaws, le requin est devenu un genre</h3>
+      <p>Sources : IMDb et Rasia (2026), <em>Journal of Geek Studies</em>.</p>
+      <div id="histogramme"></div>
+      <p class="legende">En rouge: la décennie des <em>Dents de la mer</em> (1975). Clique sur une barre pour voir la liste des films.</p>
+      <details>
+        <summary>Voir les données sous forme de tableau</summary>
+        <table id="tableau-films">
+          <caption>Nombre de films de requins par décennie</caption>
+          <thead><tr><th scope="col">Décennie</th><th scope="col">Nombre de films</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <h4 id="titre-liste"></h4>
+      <ul id="liste-films"></ul>
+      <p>La liste compte <span id="total-films"></span> films (1950-2025). Elle n'est sans doute pas exhaustive.</p>
+    </article>
+
+    <article class="carte" id="dataviz7">
+      <h3>Le requin du cinéma est-il réaliste ?</h3>
+      <p>Choisis un film pour comparer la taille du requin à l'écran et dans la réalité.</p>
+      <div id="mythe-boutons"></div>
+      <div id="mythe-graphique"></div>
+      <p id="mythe-ratio" aria-live="polite"></p>
+      <p id="mythe-source"></p>
+    </article>
+  </div>
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>

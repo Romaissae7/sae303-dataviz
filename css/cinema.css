@@ -1,0 +1,81 @@
+/* ===== Partie 2 : le monstre de cinéma ===== */
+#partie2 {
+  --bleu-clair: #7BBDE8; --bleu-moyen: #4E8EA2;
+  --bleu-nuit: #033144; --bleu-abysse: #002D56;
+  --rouge: #950E0E; --texte: #F2F7FA;
+  background: linear-gradient(180deg, var(--bleu-nuit), var(--bleu-abysse));
+  color: var(--texte);
+  padding: 2rem 1rem;
+}
+#partie2 h2 { text-transform: uppercase; letter-spacing: 0.05em; }
+#partie2 .intro { max-width: 70ch; }
+
+/* Cartes, comme dans la maquette */
+#partie2 .carte {
+  background: rgba(0, 45, 86, 0.85);
+  border: 1px solid var(--bleu-moyen);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+#partie2 .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+#partie2 .grille-2 .carte { margin-bottom: 0; min-width: 0; }
+
+/* Graphiques : texte et axes clairs sur fond sombre */
+#histogramme svg, #mythe-graphique svg { width: 100%; height: auto; }
+#partie2 svg text { fill: var(--texte); }
+#partie2 svg .domain, #partie2 svg .tick line { stroke: var(--texte); }
+#mythe-graphique .valeur { font-family: sans-serif; font-size: 14px; }
+
+/* Tableau de données */
+#partie2 table { border-collapse: collapse; margin: 0.5rem 0; }
+#partie2 th, #partie2 td { border: 1px solid var(--bleu-moyen); padding: 0.25rem 0.75rem; text-align: left; }
+#partie2 summary { cursor: pointer; }
+
+/* Frise : horizontale sur ordinateur */
+#frise { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem 0; margin: 0; }
+#frise button {
+  display: flex; flex-direction: column; gap: 0.25rem;
+  min-width: 10rem; padding: 0.75rem;
+  border: 2px solid var(--bleu-clair);
+  background: var(--bleu-nuit); color: var(--texte);
+  cursor: pointer; text-align: left;
+}
+#frise button[aria-pressed="true"] { background: var(--rouge); border-color: var(--texte); }
+#frise .date { font-weight: bold; }
+
+/* DataViz 7 : boutons */
+#mythe-boutons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+#mythe-boutons button {
+  padding: 0.5rem 0.75rem; border: 2px solid var(--bleu-clair);
+  background: var(--bleu-nuit); color: var(--texte); cursor: pointer;
+}
+#mythe-boutons button[aria-pressed="true"] { background: var(--rouge); border-color: var(--texte); }
+
+/* Navigation au clavier : contour bien visible */
+#frise button:focus-visible, #mythe-boutons button:focus-visible {
+  outline: 3px solid var(--texte); outline-offset: 2px;
+}
+#histogramme rect:focus { stroke: var(--texte); stroke-width: 3; outline: none; }
+
+/* Tablette : une seule colonne */
+@media (max-width: 900px) { #partie2 .grille-2 { grid-template-columns: 1fr; } }
+
+/* Mobile : contenu adapté */
+@media (max-width: 600px) {
+  #frise { flex-direction: column; flex-wrap: nowrap; }
+  #frise button { width: 100%; }
+  #histogramme { overflow-x: auto; }
+  #histogramme svg { min-width: 560px; }
+}
+
+/* Textes des graphiques plus lisibles  */
+#histogramme svg text { font-size: 18px; }
+#mythe-graphique svg text { font-size: 15px; }
+#mythe-graphique .valeur { font-size: 16px; }
+
+/* Liste de films : elle défile au lieu d'allonger la page */
+#liste-films { max-height: 16rem; overflow-y: auto; padding-left: 1.25rem; }
+
+/* Légende sous l'histogramme */
+.legende { font-size: 0.9rem; opacity: 0.9; }

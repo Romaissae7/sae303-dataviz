@@ -1,9 +1,15 @@
 // DataViz 7 : taille du requin dans le film vs dans la réalité
 async function dessinerMythe() {
+  // Animations désactivées si le système demande de réduire les mouvements
+  const duree = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600;
+
   const tous = await d3.json('data/tailles-films.json');
   // On ignore les films dont les tailles ne sont pas encore remplies
   const films = tous.filter(f => f.tailleFilm > 0 && f.tailleReelle > 0);
   if (films.length === 0) return;
+
+  // Format français : 7,6 m
+  const format = n => String(n).replace('.', ',') + ' m';
 
   const largeur = 700, hauteur = 220;
   const marge = { haut: 20, droite: 70, bas: 30, gauche: 120 };
@@ -31,14 +37,14 @@ async function dessinerMythe() {
       ['Dans la réalité', film.tailleReelle, '#7BBDE8']
     ];
     svg.attr('aria-label',
-      `${film.film} : ${film.tailleFilm} m dans le film, ${film.tailleReelle} m dans la réalité`);
+      `${film.film} : ${format(film.tailleFilm)} dans le film, ${format(film.tailleReelle)} dans la réalité`);
 
     svg.selectAll('rect').data(donnees, d => d[0]).join('rect')
       .attr('x', x(0))
       .attr('y', d => y(d[0]))
       .attr('height', y.bandwidth())
       .attr('fill', d => d[2])
-      .transition().duration(600)
+      .transition().duration(duree)
       .attr('width', d => x(d[1]) - x(0));
 
     svg.selectAll('.valeur').data(donnees, d => d[0]).join('text')
@@ -46,7 +52,7 @@ async function dessinerMythe() {
       .attr('x', d => x(d[1]) + 6)
       .attr('y', d => y(d[0]) + y.bandwidth() / 2)
       .attr('dy', '0.35em')
-      .text(d => `${d[1]} m`);
+      .text(d => format(d[1]));
 
     const ratio = film.tailleFilm / film.tailleReelle;
     const ratioTexte = ratio.toFixed(1).replace('.', ',');
